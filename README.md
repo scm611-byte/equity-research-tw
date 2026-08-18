@@ -14,7 +14,7 @@
                 │
                 ├─ Agent 2: Evidence Curator（彙整、去重、驗證數字與引用、跨模組衝突偵測）
                 │
-                └─ S7 Synthesis / Report（漸進寫檔 + 18,000 字自動續寫 + 品質把關 → Word 輸出）
+                └─ S7 Synthesis / Report（品質把關 → Markdown 輸出）
 ```
 
 核心原則：S1～S6 只產出結構化 Evidence，只有 S7 撰寫完整敘事報告；每個關鍵數字都要走過交叉驗證（FinMind + WebSearch 官方公告交叉確認），不接受單一來源的網頁摘要直接當數字。
