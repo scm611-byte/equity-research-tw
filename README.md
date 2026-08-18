@@ -4,21 +4,6 @@
 
 ![Equity Research TW architecture](architecture-diagram.svg)
 
-## 架構
-
-```
-使用者輸入 → 統籌者
-                │
-                ├─ Agent 1: Data Researcher（質化檢索 + 台股量化數據交叉驗證）
-                │
-                ├─ S1 Market → S2 Competitive → S3 Peer → S4 Financial → S5 Valuation → S6 Thesis/Risk
-                │   （每個模組輸出結構化 Handoff，不寫成品段落）
-                │
-                ├─ Agent 2: Evidence Curator（彙整、去重、驗證數字與引用、跨模組衝突偵測）
-                │
-                └─ S7 Synthesis / Report（品質把關 → Markdown 輸出）
-```
-
 核心原則：S1～S6 只產出結構化 Evidence，只有 S7 撰寫完整敘事報告；每個關鍵數字都要走過交叉驗證（FinMind + WebSearch 官方公告交叉確認），不接受單一來源的網頁摘要直接當數字。
 
 ## 目錄結構
