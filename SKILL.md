@@ -1,7 +1,7 @@
 ---
 name: equity-research-tw
 user-invocable: true
-description: 為台股上市櫃公司產出高品質、數據可驗證的財報分析報告，輸出為 Word 文件。採 2-Agent + S1~S7 架構：Data Researcher／Evidence Curator 兩個底層 Agent，加上 S1 市場、S2 競爭、S3 同業、S4 財務、S5 估值、S6 論點風險、S7 綜合報告 七個分析階段。觸發時機：使用者要求台股個股財報分析、投資評等、估值分析、equity research report。
+description: 為台股上市櫃公司產出高品質、數據可驗證的財報分析報告，輸出為 Markdown 文件。採 2-Agent + S1~S7 架構：Data Researcher／Evidence Curator 兩個底層 Agent，加上 S1 市場、S2 競爭、S3 同業、S4 財務、S5 估值、S6 論點風險、S7 綜合報告 七個分析階段。觸發時機：使用者要求台股個股財報分析、投資評等、估值分析、equity research report。
 allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuestion, Glob
 ---
 
@@ -93,11 +93,11 @@ S1～S6 全部完成後，讀取 `reference/evidence-curator.md` 執行：
 1. 用 `templates/final_report_template.md` 為骨架，逐段 Write/Edit 寫入檔案（每次 ≤2,000 字）
 2. 累計超過 18,000 字 → 觸發自動續寫（spawn 新 agent，狀態存檔）
 3. 跑品質檢查清單（s7-synthesis.md 內）
-4. **輸出格式：Word (.docx)**——完稿 Markdown 寫完並通過品質檢查後，用 `Skill` 工具載入 `anthropic-skills:docx`，依其方法將檔案轉換為 `.docx`，套用標題階層、表格、目錄
-5. 檔名：`{公司}_{代號}_equity_research_{YYYYMMDD}.docx`，存到使用者當前工作目錄下的 `outputs/` 資料夾（不存在則建立），並同時保留一份 `.md` 原始稿
+4. **輸出格式：Markdown**——完稿並通過品質檢查後即為最終交付檔案，不再轉換成其他格式
+5. 檔名：`{公司}_{代號}_equity_research_{YYYYMMDD}.md`，存到使用者當前工作目錄下的 `outputs/` 資料夾（不存在則建立）
 
 ---
 
 ## 輸出交付
 
-只回傳最終 Word 檔案路徑與一段 Executive Summary 摘要給使用者，除非使用者要求看中間各階段的 Handoff 內容。
+只回傳最終 Markdown 檔案路徑與一段 Executive Summary 摘要給使用者，除非使用者要求看中間各階段的 Handoff 內容。

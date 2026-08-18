@@ -49,17 +49,15 @@ python3 ~/.claude/skills/deep-research/scripts/verify_citations.py --report [pat
 - `validate_equity_report.py` 是本 skill 專屬的驗證腳本（2330 案例後新增），檢查章節完整性（比對 `templates/final_report_template.md` 的實際結構，不是 deep-research 那套一般研究報告的章節）、佔位符、正文引用編號跟 Bibliography 條目是否一一對應、每條 Bibliography 是否都附真實 URL。**不要再用 deep-research 的 `validate_report.py`**——它的「Required Sections」是寫死給 Introduction／Main Analysis／Synthesis 那套用的，套在財報結構上一定 FAIL，是已知的誤判，2330 案例已經確認過這件事。
 - `verify_citations.py` 只認 `## Bibliography` 這個標題（不是 `## Sources`），且每條引用都要附真實可存取的 URL、不能把多篇文章合併成一個編號——2330 v1 版本 8 個編號其實混了 20 幾篇文章，verify_citations.py 因此只能整批判定「無法驗證」；v2 改成逐篇獨立編號（13 條）後，12/13 通過（僅 FinMind API 因為是需要參數的端點，HEAD 請求回 405，屬預期例外）
 
-## Step 4：轉換為 Word (.docx)
+## Step 4：交付 Markdown
 
-品質檢查全部通過後：
-1. 先用 `Skill` 工具載入 `anthropic-skills:docx` 取得指引。**實測（2330 案例）發現該 skill 預期環境已有 npm `docx` 套件與 LibreOffice(`soffice`)可用於「新建文件＋渲染驗證」，但在這台機器上兩者都不存在**（`node -e "require('docx')"` 報 MODULE_NOT_FOUND；`soffice` 不在 PATH）。
-2. **實測有效的替代做法**：財報分析報告是純散文＋條列（S1~S6 已經把表格資訊轉寫成散文，S7 本來就不該有 markdown 表格），直接用系統既有的 `pandoc` 轉換即可，不需要 docx-js：
-   ```bash
-   pandoc report.md -f markdown -t docx --toc --toc-depth=2 -o output.docx
-   ```
-   不要額外傳 `-M title=...`（Markdown 裡已經有一個 `#` 標題，會跟 metadata title 重複出現兩次）。
-3. 轉換後用 `python3 -c "import docx; ..."`（python-docx）檢查段落數、標題階層（Title/Heading 1/Heading 2）、粗體 run 是否保留，並用 `unzip -t` 確認 zip 完整性——這台機器沒有 `soffice`，無法用 skill 建議的「轉 PDF 截圖看畫面」來做最終視覺驗證，這是已知的驗證缺口，交付時要如實告知使用者
-4. 若未來的報告真的需要複雜表格／版面（目前 S7 的散文優先原則下應該用不到），才需要用 docx-js 手寫腳本，屆時先確認 `require('docx')` 是否可用，不行就 `npm install docx`
-5. 輸出檔名：`{公司}_{代號}_equity_research_{YYYYMMDD}.docx`
-6. 存放位置：`outputs/{公司}_{代號}_{YYYYMMDD}/` 資料夾內，與原始 `.md` 並存
-7. 完成後回報使用者檔案路徑＋一段 200-400 字的 Executive Summary，不在對話裡整篇貼出報告全文
+品質檢查全部通過後，Markdown 檔案本身就是最終交付物，不需要再轉檔：
+1. 輸出檔名：`{公司}_{代號}_equity_research_{YYYYMMDD}.md`
+2. 存放位置：`outputs/{公司}_{代號}_{YYYYMMDD}/` 資料夾內
+3. 完成後回報使用者檔案路徑＋一段 200-400 字的 Executive Summary，不在對話裡整篇貼出報告全文
+
+**若使用者另外要求 Word (.docx) 版本**（例如單次需要，不是預設行為）：實測（2330 案例）發現 `anthropic-skills:docx` skill 預期環境已有 npm `docx` 套件與 LibreOffice(`soffice`)，但這台機器上兩者都不存在（`node -e "require('docx')"` 報 MODULE_NOT_FOUND；`soffice` 不在 PATH）。財報分析報告是純散文＋條列（S1~S6 已把表格資訊轉寫成散文，S7 不會有 markdown 表格），直接用系統既有的 `pandoc` 轉換即可，不需要 docx-js：
+```bash
+pandoc report.md -f markdown -t docx --toc --toc-depth=2 -o output.docx
+```
+不要額外傳 `-M title=...`（Markdown 裡已經有一個 `#` 標題，會重複出現兩次）。轉換後用 `python3 -c "import docx; ..."` 檢查段落數與標題階層、用 `unzip -t` 確認 zip 完整性——這台機器沒有 `soffice`，無法做「轉 PDF 截圖看畫面」的最終視覺驗證，這是已知缺口，交付時要如實告知使用者。

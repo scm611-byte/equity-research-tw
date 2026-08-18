@@ -24,7 +24,7 @@
 - `SKILL.md` — 統籌者主檔，定義完整執行流程
 - `reference/data-researcher.md` — Agent 1 方法論（質化檢索 + 量化數據交叉驗證，含 FinMind dataset 使用注意事項）
 - `reference/evidence-curator.md` — Agent 2 方法論（證據彙整、跨模組衝突偵測規則）
-- `reference/s7-synthesis.md` — S7 報告組裝、品質把關、Word 轉換流程
+- `reference/s7-synthesis.md` — S7 報告組裝、品質把關、Markdown 交付流程（含選配的 Word 轉換方式）
 - `reference/handoffs/*.md` — S1~S6 六個模組的結構化輸出格式定義
 - `templates/final_report_template.md` — 最終報告骨架
 - `scripts/cross_validate_tw_data.py` — FinMind 資料抓取與數值交叉比對工具
