@@ -67,7 +67,7 @@ allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuesti
 | S | 主要檢查點 | 可選人格參考（僅在該面向資訊不足時讀取） |
 |---|---|---|
 | S1 Market | `handoffs/market-handoff.md` | — |
-| S2 Competitive | `handoffs/competitive-handoff.md` | `~/Library/CloudStorage/OneDrive-個人/SCU我的論文/●口試前三章論文研究設計/研究架構NO.3/V6-financial-analyst/references/競爭分析師(competitive-analyst).md` |
+| S2 Competitive | `handoffs/competitive-handoff.md` | `reference/personas/competitive-analyst.md` |
 | S3 Peer/Comps | `handoffs/peer-handoff.md` | — |
 | S4 Financial | `handoffs/financial-handoff.md` | — |
 | S5 Valuation | `handoffs/valuation-handoff.md` | — |
