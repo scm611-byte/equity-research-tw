@@ -2,6 +2,8 @@
 
 台股上市櫃公司財報分析報告產生器 — Claude Code skill，2-Agent + S1~S7 架構。
 
+![Equity Research TW architecture](architecture-diagram.svg)
+
 ## 架構
 
 ```
