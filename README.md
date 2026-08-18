@@ -29,10 +29,6 @@
 
 ## 已知限制
 
-- FinLab 需另行設定 API token 才能作為第二量化來源；未設定時交叉驗證主要依賴 FinMind + WebSearch 官方公告雙軌確認
+- 交叉驗證主要依賴 FinMind + WebSearch 官方公告雙軌確認
 - 財報資料庫（FinMind）可能落後公司實際法說會公告 1-2 季，需搭配 WebSearch 查證最新一季數字
 - EV/EBITDA、FCF Yield 等指標需額外的 EBITDA 拆解資料，目前尚未內建自動計算
-
-## Development
-
-本專案是台股財報分析多代理架構研究的一部分，比較多代理（multi-agent）與單一 LLM 提示詞在財報分析任務上的品質、可驗證性與資料時效性差異。
