@@ -26,7 +26,7 @@ allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuesti
                 │   彙整六份 Handoff、去重、驗證數字與引用、跨模組衝突偵測
                 │
                 └─ S7 Synthesis / Report（見 reference/s7-synthesis.md）
-                    漸進寫檔 + 18,000 字自動續寫 + 品質把關 → 轉存 Word (.docx)
+                    漸進寫檔 + 18,000 字自動續寫 + 品質把關 → 轉存 Markdown
 ```
 
 **鐵律**：S1～S6 只產出 `reference/handoffs/` 定義的結構化 Handoff（表格、條列、附來源標籤），**不得**在這個階段寫成品散文段落。只有 S7 允許寫完整敘事報告。
