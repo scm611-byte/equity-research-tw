@@ -1,0 +1,65 @@
+# S7：Synthesis / Report
+
+輸入：Agent 2 Evidence Curator 交出的合併 Evidence Pool（含衝突裁決記錄）。這是整個流程裡**唯一**允許寫完整敘事報告的階段。
+
+## Step 1：漸進式寫檔（移植自 deep-research skill 的 report-assembly.md）
+
+不要一次生成整篇報告。用 Write/Edit 逐段寫入檔案，**每次呼叫 ≤2,000 字**：
+
+1. 建立資料夾：使用者當前工作目錄下的 `outputs/{公司}_{代號}_{YYYYMMDD}/`
+2. 依 `templates/final_report_template.md` 骨架，依序：Rating Summary → Executive Summary → Company Overview → Market & Sector View（來自 S1）→ Competitive Position（S2）→ Peer Comparison（S3）→ Financial Analysis（S4）→ Valuation（S5）→ Investment Thesis（S6，含代理人交鋒裁決結果）→ Key Risks → Data Gaps / Caveats（含所有「未交叉驗證」項目）→ Sources
+3. 每寫完一段，追記引用來源（沿用 Evidence Pool 的 source_id，最後統一編號）
+
+## Step 2：18,000 字自動續寫（直接沿用 deep-research skill，門檻不變）
+
+完整機制見 `~/.claude/skills/deep-research/reference/continuation.md`。摘要：
+- 累計字數超過 18,000 字時，存續寫狀態檔（含已完成章節、字數統計、風格特徵、Evidence Pool 路徑）
+- 用 Task 工具 spawn 一個 general-purpose agent，讀取狀態檔接續寫作
+- 重複直到報告完成，最終 agent 負責跑品質檢查、清理狀態檔
+
+## Step 2.5：資料完整性與查證紀錄（Data Integrity & Verification Log，實測後新增的必要章節）
+
+這是跟單一提示詞生成的報告拉開差距最有感的一段，**必須寫進最終報告**，不是選配。內容包含：
+1. 過程中攔截到的任何離譜數字（例如欄位誤用算出不合理的 ROE），寫出「錯在哪、怎麼發現、怎麼修正」
+2. 任何資料分歧的揭露（本益比、資本支出等），不要只在 Data Gaps 提一句，要在這裡完整說明
+3. 如果有機會跟其他獨立來源（例如另一份分析報告、另一個資料集）的數字做比對，把吻合或不吻合的結果寫出來——**吻合本身就是有價值的交叉驗證證據，不是「反正一樣就不用提」**
+4. 統計一下正文引用數（[1]~[N]）與 Bibliography 條目數是否一致，寫成一句可追溯率的總結
+
+## Step 3：品質把關（融合 financial-research-lite 的 S7 checklist + deep-research 的 quality-gates.md）
+
+逐項確認，任一項不過退回修正：
+- [ ] 每個重要數字都有來源標註或明確揭露為估計值
+- [ ] Historical／Estimate／Guidance／Consensus 四類數據明確區分，不混用
+- [ ] 投資論點與評等跟 S1～S6 的證據一致（若 Evidence Curator 有交鋒裁決，最終評等要反映裁決結果）
+- [ ] Market 與 Financial 章節沒有重複內容
+- [ ] 估值假設全部明列（WACC、成長率、終值成長率）
+- [ ] 「結論影響追蹤」兩行：
+  - 未經跨模組交叉檢驗的初始判斷（僅看 S5 估值單獨結論會給出的建議）
+  - 經跨模組交叉檢驗後的最終判斷（綜合所有模組與交鋒裁決後採用的建議），若相同也要寫「結論未變，因為：[理由]」，不可省略
+- [ ] Bibliography 完整，逐條列出，不用「[8-30] 其餘略」這種區間省略；**每條引用必須是獨立文章、附真實可點擊 URL，不要把好幾篇不同文章合併成一個編號**（2330 案例 v1 版本犯過這個錯，8 個編號其實混了 20 幾篇文章，v2 改成逐篇編號後 verify_citations.py 的驗證才有意義）
+- [ ] 若有取得現金流量表資料，**預設要做 DCF**，不要因為「資料看起來不全」就直接放棄——先查 FinMind 是否有 `TaiwanStockCashFlowsStatement` 這類 dataset，很多時候資料其實存在，只是需要多查一個 dataset
+- [ ] 分析師共識目標價章節是否存在（見 data-researcher.md 的 Consensus 小節），這是 S1~S6 原始設計裡的缺口，不能省略
+- [ ] 無佔位符（TBD、TODO、「內容過長省略」）
+
+可執行既有腳本輔助檢查：
+```bash
+python3 ~/.claude/skills/equity-research-tw/scripts/validate_equity_report.py --report [path]
+python3 ~/.claude/skills/deep-research/scripts/verify_citations.py --report [path]
+```
+- `validate_equity_report.py` 是本 skill 專屬的驗證腳本（2330 案例後新增），檢查章節完整性（比對 `templates/final_report_template.md` 的實際結構，不是 deep-research 那套一般研究報告的章節）、佔位符、正文引用編號跟 Bibliography 條目是否一一對應、每條 Bibliography 是否都附真實 URL。**不要再用 deep-research 的 `validate_report.py`**——它的「Required Sections」是寫死給 Introduction／Main Analysis／Synthesis 那套用的，套在財報結構上一定 FAIL，是已知的誤判，2330 案例已經確認過這件事。
+- `verify_citations.py` 只認 `## Bibliography` 這個標題（不是 `## Sources`），且每條引用都要附真實可存取的 URL、不能把多篇文章合併成一個編號——2330 v1 版本 8 個編號其實混了 20 幾篇文章，verify_citations.py 因此只能整批判定「無法驗證」；v2 改成逐篇獨立編號（13 條）後，12/13 通過（僅 FinMind API 因為是需要參數的端點，HEAD 請求回 405，屬預期例外）
+
+## Step 4：轉換為 Word (.docx)
+
+品質檢查全部通過後：
+1. 先用 `Skill` 工具載入 `anthropic-skills:docx` 取得指引。**實測（2330 案例）發現該 skill 預期環境已有 npm `docx` 套件與 LibreOffice(`soffice`)可用於「新建文件＋渲染驗證」，但在這台機器上兩者都不存在**（`node -e "require('docx')"` 報 MODULE_NOT_FOUND；`soffice` 不在 PATH）。
+2. **實測有效的替代做法**：財報分析報告是純散文＋條列（S1~S6 已經把表格資訊轉寫成散文，S7 本來就不該有 markdown 表格），直接用系統既有的 `pandoc` 轉換即可，不需要 docx-js：
+   ```bash
+   pandoc report.md -f markdown -t docx --toc --toc-depth=2 -o output.docx
+   ```
+   不要額外傳 `-M title=...`（Markdown 裡已經有一個 `#` 標題，會跟 metadata title 重複出現兩次）。
+3. 轉換後用 `python3 -c "import docx; ..."`（python-docx）檢查段落數、標題階層（Title/Heading 1/Heading 2）、粗體 run 是否保留，並用 `unzip -t` 確認 zip 完整性——這台機器沒有 `soffice`，無法用 skill 建議的「轉 PDF 截圖看畫面」來做最終視覺驗證，這是已知的驗證缺口，交付時要如實告知使用者
+4. 若未來的報告真的需要複雜表格／版面（目前 S7 的散文優先原則下應該用不到），才需要用 docx-js 手寫腳本，屆時先確認 `require('docx')` 是否可用，不行就 `npm install docx`
+5. 輸出檔名：`{公司}_{代號}_equity_research_{YYYYMMDD}.docx`
+6. 存放位置：`outputs/{公司}_{代號}_{YYYYMMDD}/` 資料夾內，與原始 `.md` 並存
+7. 完成後回報使用者檔案路徑＋一段 200-400 字的 Executive Summary，不在對話裡整篇貼出報告全文
