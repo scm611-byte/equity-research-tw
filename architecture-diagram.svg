@@ -1,6 +1,6 @@
-<svg viewBox="0 0 960 840" xmlns="http://www.w3.org/2000/svg" role="img">
+<svg viewBox="0 0 700 1080" xmlns="http://www.w3.org/2000/svg" role="img">
 <title>Equity Research TW 架構流程圖</title>
-<desc>統籌者接收公司輸入後，S1~S6 六個分析模組平行產出證據，交由 FinMind 與 WebSearch 交叉驗證，經 Evidence Curator 彙整過濾後，S7 產出結構化 Markdown 報告，最後由使用者審閱確認，形成循環迴路。</desc>
+<desc>單次線性流程：統籌者接收輸入後，Agent 1 Data Researcher 提供質化與量化交叉驗證資料，供 S1~S6 六個分析模組使用；六模組完成後交由 Agent 2 Evidence Curator 彙整過濾，S7 產出結構化 Markdown 報告，最終交付使用者，流程結束，不循環。</desc>
 
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -8,70 +8,60 @@
 </marker>
 </defs>
 
-<rect x="0" y="0" width="960" height="840" rx="28" fill="#EAF4FC"/>
+<rect x="0" y="0" width="700" height="1080" rx="28" fill="#EAF4FC"/>
 
-<!-- Node A: INTAKE -->
-<rect x="50" y="70" width="210" height="90" rx="14" fill="#FFFFFF" stroke="#185FA5" stroke-width="2"/>
-<text x="155" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0C447C">統籌者 · Intake</text>
-<text x="155" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#185FA5">公司／代號／深度模式</text>
+<!-- Node 1: Intake (neutral/gray) -->
+<rect x="90" y="50" width="520" height="90" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
+<text x="350" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2C2C2A">統籌者 · Intake</text>
+<text x="350" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">公司／代號／深度模式（AskUserQuestion 確認）</text>
 
-<!-- Arrow A -> B -->
-<line x1="262" y1="115" x2="306" y2="115" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="350" y1="140" x2="350" y2="184" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Node B: S1~S6 modules container -->
-<rect x="310" y="55" width="290" height="160" rx="14" fill="#FFFFFF" stroke="#0F6E56" stroke-width="2"/>
-<text x="455" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#085041">S1~S6 · 分析模組</text>
-<rect x="330" y="92" width="250" height="28" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
-<text x="455" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#085041">S1 Market ／ S4 Financial</text>
-<rect x="330" y="128" width="250" height="28" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
-<text x="455" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#085041">S2 Competitive ／ S5 Valuation</text>
-<rect x="330" y="164" width="250" height="28" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
-<text x="455" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#085041">S3 Peer ／ S6 Thesis／Risk</text>
+<!-- Node 2: Agent 1 Data Researcher (purple) -->
+<rect x="90" y="190" width="520" height="90" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+<text x="350" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#26215C">Agent 1 · Data Researcher</text>
+<text x="350" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#3C3489">質化檢索 ＋ FinMind／WebSearch 量化交叉驗證</text>
 
-<!-- Arrow B -> C -->
-<line x1="602" y1="130" x2="646" y2="130" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="350" y1="280" x2="350" y2="324" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Node C: Data Researcher / cross-validation -->
-<rect x="650" y="65" width="250" height="100" rx="14" fill="#FFFFFF" stroke="#0C447C" stroke-width="2"/>
-<text x="775" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0C447C">Agent 1 · Data Researcher</text>
-<text x="775" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#185FA5">FinMind + WebSearch 交叉驗證</text>
-<rect x="670" y="132" width="210" height="10" rx="5" fill="#B5D4F4"/>
-<rect x="670" y="132" width="150" height="10" rx="5" fill="#378ADD"/>
+<!-- Node 3: S1~S6 modules container (teal) -->
+<rect x="90" y="330" width="520" height="170" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="350" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#04342C">S1~S6 · 分析模組（產出結構化 Handoff）</text>
+<rect x="115" y="372" width="470" height="30" rx="8" fill="#FFFFFF" stroke="#1D9E75" stroke-width="1"/>
+<text x="350" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">S1 Market ／ S4 Financial</text>
+<rect x="115" y="410" width="470" height="30" rx="8" fill="#FFFFFF" stroke="#1D9E75" stroke-width="1"/>
+<text x="350" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">S2 Competitive ／ S5 Valuation</text>
+<rect x="115" y="448" width="470" height="30" rx="8" fill="#FFFFFF" stroke="#1D9E75" stroke-width="1"/>
+<text x="350" y="468" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">S3 Peer ／ S6 Thesis／Risk</text>
 
-<!-- Arrow C -> funnel -->
-<line x1="775" y1="165" x2="775" y2="255" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="350" y1="500" x2="350" y2="534" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Funnel shape -->
-<path d="M715 255 L835 255 L800 320 L750 320 Z" fill="#F5C4B3" stroke="#993C1D" stroke-width="1.5"/>
-<rect x="762" y="320" width="26" height="24" fill="#F5C4B3" stroke="#993C1D" stroke-width="1.5"/>
+<!-- Funnel (decorative, coral) -->
+<path d="M300 540 L400 540 L370 590 L330 590 Z" fill="#F5C4B3" stroke="#993C1D" stroke-width="1.5"/>
+<rect x="337" y="590" width="26" height="22" fill="#F5C4B3" stroke="#993C1D" stroke-width="1.5"/>
 
-<!-- Node D: Evidence Curator -->
-<rect x="650" y="360" width="260" height="90" rx="14" fill="#FFFFFF" stroke="#993C1D" stroke-width="2"/>
-<text x="780" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#712B13">Agent 2 · Evidence Curator</text>
-<text x="780" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#993C1D">彙整／去重／驗證／衝突偵測</text>
+<line x1="350" y1="612" x2="350" y2="646" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Arrow D -> E -->
-<line x1="780" y1="450" x2="780" y2="512" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+<!-- Node 4: Agent 2 Evidence Curator (purple) -->
+<rect x="90" y="650" width="520" height="90" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+<text x="350" y="688" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#26215C">Agent 2 · Evidence Curator</text>
+<text x="350" y="714" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#3C3489">彙整、去重、驗證數字與引用、跨模組衝突偵測</text>
 
-<!-- Node E: Structured Report (S7) -->
-<rect x="650" y="520" width="260" height="90" rx="14" fill="#FFFFFF" stroke="#0F6E56" stroke-width="2"/>
-<text x="780" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#085041">S7 · Structured Report</text>
-<text x="780" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0F6E56">Markdown 交付</text>
+<line x1="350" y1="740" x2="350" y2="784" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Arrow E -> F (L path) -->
-<path d="M648 565 L 400 565 L 400 605 L 296 605" fill="none" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+<!-- Node 5: S7 Structured Report (teal) -->
+<rect x="90" y="790" width="520" height="90" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="350" y="828" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#04342C">S7 · Structured Report</text>
+<text x="350" y="854" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">漸進寫檔 ＋ 18K 自動續寫 ＋ 品質把關</text>
 
-<!-- Node F: Human in the loop -->
-<rect x="60" y="560" width="230" height="90" rx="14" fill="#FFFFFF" stroke="#854F0B" stroke-width="2"/>
-<circle cx="98" cy="588" r="11" fill="#FAC775" stroke="#854F0B" stroke-width="1.5"/>
-<path d="M84 615 Q98 598 112 615" fill="none" stroke="#854F0B" stroke-width="2.5" stroke-linecap="round"/>
-<text x="185" y="595" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#633806">Human-in-the-Loop</text>
-<text x="185" y="618" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#854F0B">審閱／確認／下一輪</text>
+<line x1="350" y1="880" x2="350" y2="924" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Arrow F -> A (loop back, left margin) -->
-<path d="M95 560 L 30 560 L 30 115 L 46 115" fill="none" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+<!-- Node 6: Deliver to user (terminal, gray) -->
+<rect x="90" y="930" width="520" height="80" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
+<text x="350" y="964" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2C2C2A">交付使用者</text>
+<text x="350" y="988" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">Markdown 報告 ＋ Executive Summary（流程結束）</text>
 
 <!-- Title -->
-<text x="480" y="745" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
-<text x="480" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#185FA5">2-Agent + S1~S7 · 台股財報分析</text>
+<text x="350" y="1045" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
+<text x="350" y="1070" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#185FA5">2-Agent + S1~S7 · 單次線性流程，不循環</text>
 </svg>
