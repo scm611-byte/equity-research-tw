@@ -32,3 +32,20 @@
 - 交叉驗證主要依賴 FinMind + WebSearch 官方公告雙軌確認
 - 財報資料庫（FinMind）可能落後公司實際法說會公告 1-2 季，需搭配 WebSearch 查證最新一季數字
 - EV/EBITDA、FCF Yield 等指標需額外的 EBITDA 拆解資料，目前尚未內建自動計算
+
+## 引用來源
+
+來源：
+Weizhena/Deep-Research-skills
+具體用了什麼：
+agents/web-search-agent.md + web-search-modules/（5個搜尋策略模組)，直接被 reference/data-researcher.md 引用，當作 Agent 1 的質化檢索引擎
+
+來源：
+199-biotechnologies/claude-deep-research-skill
+具體用了什麼：
+report-assembly.md（逐段寫檔手法）、continuation.md（18K字自動續寫機制）、quality-gates.md（anti-hallucination checklist）、scripts/verify_citations.py／evidence_store.py／citation_manager.py／verify_claim_support.py／source_evaluator.py——構成 S7 跟 Agent 2 Evidence Curator 的骨幹
+
+來源：
+awesome-claude-code-subagents/categories/10-research-analysis/
+具體用了什麼：
+competitive-analyst.md persona（已複製進 repo 的 reference/personas/）
