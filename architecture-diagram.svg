@@ -1,6 +1,6 @@
-<svg viewBox="0 0 700 1080" xmlns="http://www.w3.org/2000/svg" role="img">
+<svg viewBox="0 0 700 1560" xmlns="http://www.w3.org/2000/svg" role="img">
 <title>Equity Research TW 架構流程圖</title>
-<desc>單次線性流程：統籌者接收輸入後，Agent 1 Data Researcher 提供質化與量化交叉驗證資料，供 S1~S6 六個分析模組使用；六模組完成後交由 Agent 2 Evidence Curator 彙整過濾，S7 產出結構化 Markdown 報告，最終交付使用者，流程結束，不循環。</desc>
+<desc>單次線性流程：統籌者接收輸入後，Agent 1 Data Researcher 提供質化與量化交叉驗證資料，供 S1~S6 六個分析模組使用；六模組完成後交由 Agent 2 Evidence Curator 彙整過濾，再交給 Agent 3 Freshness Auditor 對時效敏感數字做二次查證，S7 撰寫初稿後交給 Agent 4 Red Team Reviewer 以全新 context 對抗性複核，S7 逐項回應後完成品質把關，產出結構化 Markdown 報告，最終交付使用者，流程結束，不循環。</desc>
 
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -8,7 +8,7 @@
 </marker>
 </defs>
 
-<rect x="0" y="0" width="700" height="1080" rx="28" fill="#EAF4FC"/>
+<rect x="0" y="0" width="700" height="1560" rx="28" fill="#EAF4FC"/>
 
 <!-- Node 1: Intake (neutral/gray) -->
 <rect x="90" y="50" width="520" height="90" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
@@ -49,19 +49,41 @@
 
 <line x1="350" y1="740" x2="350" y2="784" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Node 5: S7 Structured Report (teal) -->
-<rect x="90" y="790" width="520" height="90" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
-<text x="350" y="828" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#04342C">S7 · Structured Report</text>
-<text x="350" y="854" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">漸進寫檔 ＋ 18K 自動續寫 ＋ 品質把關</text>
+<!-- Node 4b: Agent 3 Freshness Auditor (amber, NEW) -->
+<rect x="90" y="790" width="520" height="90" rx="14" fill="#FCF1DA" stroke="#B5760A" stroke-width="2"/>
+<text x="350" y="828" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#5C3B00">Agent 3 · Freshness Auditor</text>
+<text x="350" y="854" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#7A4E00">時效敏感數字二次查證：靜態一致 ≠ 查證當下最新版本</text>
 
 <line x1="350" y1="880" x2="350" y2="924" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
 
-<!-- Node 6: Deliver to user (terminal, gray) -->
-<rect x="90" y="930" width="520" height="80" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
-<text x="350" y="964" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2C2C2A">交付使用者</text>
-<text x="350" y="988" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">Markdown 報告 ＋ Executive Summary（流程結束）</text>
+<!-- Node 5: S7 Draft (teal) -->
+<rect x="90" y="930" width="520" height="90" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="350" y="968" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#04342C">S7 · Synthesis 初稿</text>
+<text x="350" y="994" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">漸進寫檔 ＋ 18K 自動續寫</text>
+
+<line x1="350" y1="1020" x2="350" y2="1064" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Node 5b: Agent 4 Red Team Reviewer (coral, NEW) -->
+<rect x="90" y="1070" width="520" height="100" rx="14" fill="#FBE7E1" stroke="#993C1D" stroke-width="2"/>
+<text x="350" y="1106" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#5E2410">Agent 4 · Red Team Reviewer</text>
+<text x="350" y="1130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#7A2E14">全新 context 對抗性複核初稿（Task spawn，非自我審查）</text>
+<text x="350" y="1152" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#7A2E14">反向論證／矛盾／過度自信／情境測試 → S7 須逐項回應</text>
+
+<line x1="350" y1="1170" x2="350" y2="1214" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Node 6: S7 Quality Gate (teal) -->
+<rect x="90" y="1220" width="520" height="90" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="350" y="1258" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#04342C">S7 · 品質把關</text>
+<text x="350" y="1284" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">章節/引用檢查 ＋ 時效稽核表／紅隊清單須附入報告</text>
+
+<line x1="350" y1="1310" x2="350" y2="1354" stroke="#3A4750" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- Node 7: Deliver to user (terminal, gray) -->
+<rect x="90" y="1360" width="520" height="80" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
+<text x="350" y="1394" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2C2C2A">交付使用者</text>
+<text x="350" y="1418" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">Markdown 報告 ＋ Executive Summary（流程結束）</text>
 
 <!-- Title -->
-<text x="350" y="1045" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
-<text x="350" y="1070" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#185FA5">2-Agent + S1~S7 · 單次線性流程，不循環</text>
+<text x="350" y="1478" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
+<text x="350" y="1503" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#185FA5">4-Agent + S1~S7 · 單次線性流程，不循環</text>
 </svg>

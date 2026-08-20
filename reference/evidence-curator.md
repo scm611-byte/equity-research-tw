@@ -40,10 +40,12 @@ python3 ~/.claude/skills/deep-research/scripts/citation_manager.py register-sour
 
 若無衝突，不需要為了「看起來有協作」虛構交鋒——這點跟 V6 的規則一致。
 
-## Step 4：交付給 S7
+## Step 4：交付給 Agent 3（Freshness Auditor）
 
 輸出：
 - 合併後的 Evidence Pool（含所有 source_id、去重後的 Source Notes）
 - 退回補做交叉驗證的項目清單（若有）
 - 代理人交鋒記錄（若有觸發）
-- 六份 Handoff 原始檔案路徑（S7 需要時可回頭查）
+- 六份 Handoff 原始檔案路徑（後續 Agent 需要時可回頭查）
+
+**注意**：此處交付對象是 Agent 3 Freshness Auditor，不是直接交給 S7。本階段做的是「來源之間是否一致」的靜態交叉驗證，不等於「這個數字是否為最新版本」——分析師目標價、共識 EPS 這類時效敏感數字，即使兩個來源彼此一致，仍可能兩者引用的都是同一個已過時版本，時效性檢查交給 reference/freshness-agent.md 的 Agent 3 專責處理，不在本階段自行判斷是否為最新。

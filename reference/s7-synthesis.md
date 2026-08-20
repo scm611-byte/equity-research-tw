@@ -1,6 +1,6 @@
 # S7：Synthesis / Report
 
-輸入：Agent 2 Evidence Curator 交出的合併 Evidence Pool（含衝突裁決記錄）。這是整個流程裡**唯一**允許寫完整敘事報告的階段。
+輸入：Agent 3 Freshness Auditor 交出的合併 Evidence Pool（已完成時效稽核，含衝突裁決記錄與時效稽核表）。這是整個流程裡**唯一**允許寫完整敘事報告的階段。
 
 ## Step 1：漸進式寫檔（移植自 deep-research skill 的 report-assembly.md）
 
@@ -24,6 +24,16 @@
 2. 任何資料分歧的揭露（本益比、資本支出等），不要只在 Data Gaps 提一句，要在這裡完整說明
 3. 如果有機會跟其他獨立來源（例如另一份分析報告、另一個資料集）的數字做比對，把吻合或不吻合的結果寫出來——**吻合本身就是有價值的交叉驗證證據，不是「反正一樣就不用提」**
 4. 統計一下正文引用數（[1]~[N]）與 Bibliography 條目數是否一致，寫成一句可追溯率的總結
+5. **Agent 3 Freshness Auditor 產出的時效稽核表**，原封不動附入，不得省略或僅摘要（見 reference/freshness-agent.md Step 3）
+6. **Agent 4 Red Team Reviewer 產出的紅隊挑戰清單**，含每項最終處理結果（採納修改／反駁及理由），原封不動附入（見 Step 2.6）
+
+## Step 2.6：Agent 4 — Red Team Review（NEW，初稿完成後、進入 Step 3 品質把關前執行）
+
+完整機制見 `reference/red-team-agent.md`。摘要：
+1. 初稿（含 Step 2.5 前四點）寫完後，用 Task 工具 spawn 一個全新 context 的 agent，只給它「初稿全文＋Evidence Pool（含時效稽核表）」，不給生成過程
+2. 該 agent 依四類攻擊框架（反向論證測試／未解釋矛盾掃描／過度自信主張掃描／情境測試）輸出「紅隊挑戰清單」
+3. 收到清單後逐項回應：挑戰成立 → 修改報告內容（含視情況調整評等或目標價區間）；不成立 → 在報告對應章節加明確反駁與理由；**不可略過任何一項、不可只在內部處理不呈現給讀者**
+4. 把挑戰清單（含處理結果）補進 Step 2.5 的「資料完整性與查證紀錄」章節後，才進入 Step 3 品質把關
 
 ## Step 3：品質把關（融合 financial-research-lite 的 S7 checklist + deep-research 的 quality-gates.md）
 
@@ -36,6 +46,8 @@
 - [ ] 「結論影響追蹤」兩行：
   - 未經跨模組交叉檢驗的初始判斷（僅看 S5 估值單獨結論會給出的建議）
   - 經跨模組交叉檢驗後的最終判斷（綜合所有模組與交鋒裁決後採用的建議），若相同也要寫「結論未變，因為：[理由]」，不可省略
+- [ ] 時效敏感數字（分析師目標價、共識 EPS、市占率等）是否都走過 Agent 3 Freshness Auditor，時效稽核表是否已附入「資料完整性與查證紀錄」章節；正文是否還殘留任何被稽核表標記為非最新版本的舊數字
+- [ ] Agent 4 Red Team Reviewer 的挑戰清單是否已附入「資料完整性與查證紀錄」章節，且每一項都有明確處理結果（採納修改／反駁及理由），不可只有清單沒有處理結果
 - [ ] Bibliography 完整，逐條列出，不用「[8-30] 其餘略」這種區間省略；**每條引用必須是獨立文章、附真實可點擊 URL，不要把好幾篇不同文章合併成一個編號**（2330 案例 v1 版本犯過這個錯，8 個編號其實混了 20 幾篇文章，v2 改成逐篇編號後 verify_citations.py 的驗證才有意義）
 - [ ] 若有取得現金流量表資料，**預設要做 DCF**，不要因為「資料看起來不全」就直接放棄——先查 FinMind 是否有 `TaiwanStockCashFlowsStatement` 這類 dataset，很多時候資料其實存在，只是需要多查一個 dataset
 - [ ] 分析師共識目標價章節是否存在（見 data-researcher.md 的 Consensus 小節），這是 S1~S6 原始設計裡的缺口，不能省略

@@ -85,6 +85,16 @@ def check_bibliography_urls(text: str):
     return no_url
 
 
+def check_freshness_and_redteam(text: str):
+    """Agent 3（時效稽核表）與 Agent 4（紅隊挑戰清單）的產出是否確實附入報告"""
+    missing = []
+    if "時效稽核表" not in text:
+        missing.append("時效稽核表（Agent 3 Freshness Auditor 產出，應在「資料完整性與查證紀錄」章節）")
+    if "紅隊挑戰清單" not in text:
+        missing.append("紅隊挑戰清單（Agent 4 Red Team Reviewer 產出，應在「資料完整性與查證紀錄」章節）")
+    return missing
+
+
 def check_word_count(text: str):
     cjk = len(re.findall(r"[一-鿿]", text))
     latin = len(re.findall(r"[A-Za-z0-9]+", text))
@@ -126,6 +136,10 @@ def main():
     if no_url:
         errors.append(f"以下 Bibliography 條目沒有附真實 URL，verify_citations.py 會判定為可疑: {no_url}")
 
+    freshness_redteam_missing = check_freshness_and_redteam(text)
+    if freshness_redteam_missing:
+        errors.append(f"缺少 Agent 3／Agent 4 產出章節: {'; '.join(freshness_redteam_missing)}")
+
     word_count = check_word_count(text)
 
     print("=" * 60)
@@ -136,6 +150,7 @@ def main():
     print(f"佔位符檢查: {'PASS' if not placeholder_hits else 'FAIL'}")
     print(f"引用/Bibliography 對應: {'PASS' if not (biblio_err or missing_biblio) else 'FAIL'}")
     print(f"Bibliography URL 完整性: {'PASS' if not no_url else 'FAIL'}")
+    print(f"時效稽核表／紅隊挑戰清單: {'PASS' if not freshness_redteam_missing else 'FAIL'}")
 
     if word_count > 18000:
         warnings.append("字數超過 18,000，應已觸發（或應觸發）自動續寫機制，確認 continuation_state 是否正確清理")
