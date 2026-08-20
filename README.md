@@ -1,6 +1,6 @@
 # equity-research-tw
 
-台股上市櫃公司財報分析報告產生器 — Claude Code skill，4-Agent + S1~S7 架構。
+**台股上市櫃公司財報分析報告產生器 — Claude Code skill，4-Agent + S1~S7 架構。**
 
 ![Equity Research TW architecture](architecture-diagram.svg)
 
