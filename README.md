@@ -2,7 +2,7 @@
 
 **台股上市櫃公司財報分析報告產生器 — Claude Code skill，3-Agent + S1~S7 架構。**
 
-![Equity Research TW architecture](architecture-diagram.svg)
+![Equity Research TW architecture](agent-research-flowchart.png)
 
 核心原則：S1～S6 只產出結構化 Evidence，只有 S7 撰寫完整敘事報告；每個關鍵數字都要走過交叉驗證（FinMind + WebSearch 官方公告交叉確認），不接受單一來源的網頁摘要直接當數字；時效敏感數字（分析師目標價等）由 Agent 2 Evidence Curator 額外做二次查證是否為最新版本；初稿完成後由 Agent 3 Red Team Reviewer 以全新 context 做對抗性複核，避免同一 context 自我審查的確認偏誤。完整架構圖見上方 SVG。
 
