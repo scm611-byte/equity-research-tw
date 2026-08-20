@@ -1,4 +1,4 @@
-<svg viewBox="0 0 700 1560" xmlns="http://www.w3.org/2000/svg" role="img">
+<svg viewBox="0 0 700 1560" width="350" height="780" xmlns="http://www.w3.org/2000/svg" role="img">
 <title>Equity Research TW 架構流程圖</title>
 <desc>單次線性流程：統籌者接收輸入後，Agent 1 Data Researcher 提供質化與量化交叉驗證資料，供 S1~S6 六個分析模組使用；六模組完成後交由 Agent 2 Evidence Curator 彙整過濾，再交給 Agent 3 Freshness Auditor 對時效敏感數字做二次查證，S7 撰寫初稿後交給 Agent 4 Red Team Reviewer 以全新 context 對抗性複核，S7 逐項回應後完成品質把關，產出結構化 Markdown 報告，最終交付使用者，流程結束，不循環。</desc>
 
@@ -85,5 +85,5 @@
 
 <!-- Title -->
 <text x="350" y="1478" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
-<text x="350" y="1503" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#185FA5">4-Agent + S1~S7 · 單次線性流程，不循環</text>
+<text x="350" y="1503" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#185FA5">4-Agent + S1~S7</text>
 </svg>
