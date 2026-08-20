@@ -86,12 +86,12 @@ def check_bibliography_urls(text: str):
 
 
 def check_freshness_and_redteam(text: str):
-    """Agent 3（時效稽核表）與 Agent 4（紅隊挑戰清單）的產出是否確實附入報告"""
+    """Agent 2（時效稽核表，Evidence Curator Step 4）與 Agent 3（紅隊挑戰清單）的產出是否確實附入報告"""
     missing = []
     if "時效稽核表" not in text:
-        missing.append("時效稽核表（Agent 3 Freshness Auditor 產出，應在「資料完整性與查證紀錄」章節）")
+        missing.append("時效稽核表（Agent 2 Evidence Curator · Step 4 時效性掃描產出，應在「資料完整性與查證紀錄」章節）")
     if "紅隊挑戰清單" not in text:
-        missing.append("紅隊挑戰清單（Agent 4 Red Team Reviewer 產出，應在「資料完整性與查證紀錄」章節）")
+        missing.append("紅隊挑戰清單（Agent 3 Red Team Reviewer 產出，應在「資料完整性與查證紀錄」章節）")
     return missing
 
 
@@ -138,7 +138,7 @@ def main():
 
     freshness_redteam_missing = check_freshness_and_redteam(text)
     if freshness_redteam_missing:
-        errors.append(f"缺少 Agent 3／Agent 4 產出章節: {'; '.join(freshness_redteam_missing)}")
+        errors.append(f"缺少 Agent 2／Agent 3 產出章節: {'; '.join(freshness_redteam_missing)}")
 
     word_count = check_word_count(text)
 

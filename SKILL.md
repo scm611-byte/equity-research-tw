@@ -1,11 +1,11 @@
 ---
 name: equity-research-tw
 user-invocable: true
-description: 為台股上市櫃公司產出高品質、數據可驗證的財報分析報告，輸出為 Markdown 文件。採 4-Agent + S1~S7 架構：Data Researcher／Evidence Curator／Freshness Auditor／Red Team Reviewer 四個底層 Agent，加上 S1 市場、S2 競爭、S3 同業、S4 財務、S5 估值、S6 論點風險、S7 綜合報告 七個分析階段。觸發時機：使用者要求台股個股財報分析、投資評等、估值分析、equity research report。
+description: 為台股上市櫃公司產出高品質、數據可驗證的財報分析報告，輸出為 Markdown 文件。採 3-Agent + S1~S7 架構：Data Researcher／Evidence Curator（含時效性掃描）／Red Team Reviewer 三個底層 Agent，加上 S1 市場、S2 競爭、S3 同業、S4 財務、S5 估值、S6 論點風險、S7 綜合報告 七個分析階段。觸發時機：使用者要求台股個股財報分析、投資評等、估值分析、equity research report。
 allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuestion, Glob
 ---
 
-# 台股財報分析 — 4-Agent + S1~S7
+# 台股財報分析 — 3-Agent + S1~S7
 
 ## 獨立性原則
 
@@ -23,18 +23,20 @@ allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuesti
                 │   （每個 S 各自輸出 reference/handoffs/ 對應的結構化 Handoff，不寫成品段落）
                 │
                 ├─ Agent 2: Evidence Curator（見 reference/evidence-curator.md）
-                │   彙整六份 Handoff、去重、驗證數字與引用、跨模組衝突偵測
-                │
-                ├─ Agent 3: Freshness Auditor（見 reference/freshness-agent.md，NEW）
-                │   針對目標價／共識 EPS／市占率等「時效敏感數字」逐筆二次查證是否已有更新版本，
-                │   靜態一致驗證（Agent 2）與時效追新（Agent 3）是兩種不同檢查，缺一不可
+                │   彙整六份 Handoff、去重、驗證數字與引用、跨模組衝突偵測（Step 1~3）
+                │   ＋ 時效性掃描（Step 4）：目標價／共識 EPS／市占率等時效敏感數字逐筆二次
+                │   查證是否已有更新版本——靜態一致驗證與時效追新是兩種不同檢查，皆為本
+                │   agent 職責，缺一不可，但不需要拆成兩個獨立 agent 身份（詳見該檔案的
+                │   設計沿革說明）
                 │
                 ├─ S7 Synthesis / Report 初稿（見 reference/s7-synthesis.md）
                 │   漸進寫檔 + 18,000 字自動續寫
                 │
-                ├─ Agent 4: Red Team Reviewer（見 reference/red-team-agent.md，NEW）
+                ├─ Agent 3: Red Team Reviewer（見 reference/red-team-agent.md）
                 │   用 Task 工具 spawn 全新 context 審查初稿，找反向論證／矛盾／過度自信主張／
-                │   情境測試四類弱點，S7 須逐項回應後才能定稿
+                │   情境測試四類弱點，S7 須逐項回應後才能定稿——這是三個 agent 中唯一必須用
+                │   獨立 context 執行的，因為它的價值建立在「不知道生成過程、沒有確認偏誤」
+                │   之上，其餘兩個 agent 是分工職責不同，不是需要獨立視角
                 │
                 └─ S7 品質把關 → 轉存 Markdown
 ```
@@ -87,25 +89,16 @@ allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuesti
 
 ---
 
-## Step 2：Agent 2 — Evidence Curator
+## Step 2：Agent 2 — Evidence Curator（含時效性掃描）
 
-S1～S6 全部完成後，讀取 `reference/evidence-curator.md` 執行：
+S1～S6 全部完成後，讀取 `reference/evidence-curator.md` 執行，內部依序跑完 Step 1~5（不可只做前半段就交給 S7）：
 1. 彙整六份 Handoff 的 Source Notes 為單一 Evidence Pool
 2. 去重、驗證每個數字是否已交叉驗證（未驗證的標記 `[待驗證]`）
 3. 跨模組衝突偵測（三種情況，見 evidence-curator.md），若觸發則產出「代理人交鋒」段落
-4. 輸出：合併後的 Evidence Pool + 衝突裁決清單，交給 Agent 3
+4. **時效性掃描**：從 Evidence Pool 篩出所有「時效敏感數字」（分析師目標價、共識 EPS、市占率排名等），逐筆二次查證是否有更新版本取代，取最新版本作為最終採用值；無法確認是否為最新的數字標記 `[版本時效未完全確認]`，不得靜默流入 S7；輸出時效稽核表
+5. 輸出：合併後的 Evidence Pool（時效敏感數字已更新）＋ 衝突裁決清單 ＋ 時效稽核表，交給 S7
 
----
-
-## Step 2.5：Agent 3 — Freshness Auditor（NEW）
-
-讀取 `reference/freshness-agent.md` 執行：
-1. 從 Evidence Pool 篩出所有「時效敏感數字」（分析師目標價、共識 EPS、市占率排名等，已公告歷史財報數字不需要）
-2. 逐筆二次查證是否有更新版本取代，取最新版本作為最終採用值，舊版本降級為歷史軌跡
-3. 無法確認是否為最新的數字，標記 `[版本時效未完全確認]`，退回 Evidence Curator 決定呈現方式，不得靜默流入 S7
-4. 輸出：更新後的 Evidence Pool + 時效稽核表，交給 S7
-
-**這一步不可省略、也不可併入 Step 2 用同一批人格順手做掉**——Evidence Curator 檢查的是「來源之間一不一致」，Freshness Auditor 檢查的是「有沒有更新版本」，兩者是不同性質的檢查，實測發現兩者一起做時，時效性檢查很容易被跳過（一致就當作已驗證，忘記再查有沒有更新版本）。
+**第 4 點不可省略、也不可跳過直接交給 S7**——靜態一致性查核（第 2、3 點）跟時效性掃描（第 4 點）是不同性質的檢查，一致不代表最新，兩者都要做完才算完成本階段。
 
 ---
 
@@ -117,10 +110,10 @@ S1～S6 全部完成後，讀取 `reference/evidence-curator.md` 執行：
 
 ---
 
-## Step 3.5：Agent 4 — Red Team Reviewer（NEW）
+## Step 3.5：Agent 3 — Red Team Reviewer
 
 初稿完成後，讀取 `reference/red-team-agent.md` 執行：
-1. 用 Task 工具 spawn 全新 agent（不可用同一個 context 自己審自己），只提供「初稿全文＋Evidence Pool（含時效稽核表）」，不提供生成過程
+1. 用 Task 工具 spawn 全新 agent（不可用同一個 context 自己審自己——這是本階段存在的唯一理由：同一個 context 自我審查有確認偏誤，獨立全新 context 沒有這個包袱），只提供「初稿全文＋Evidence Pool（含時效稽核表）」，不提供生成過程
 2. 該 agent 依四類攻擊框架（反向論證／未解釋矛盾／過度自信主張／情境測試）輸出「紅隊挑戰清單」
 3. S7 對清單逐項回應：挑戰成立就修改報告，不成立就在報告內加反駁與理由，不可略過任何一項
 4. 紅隊挑戰清單（含每項最終處理結果）附入「資料完整性與查證紀錄」章節，公開揭露給讀者
@@ -129,7 +122,7 @@ S1～S6 全部完成後，讀取 `reference/evidence-curator.md` 執行：
 
 ## Step 4：S7 品質把關與交付
 
-1. 跑品質檢查清單（s7-synthesis.md Step 3 內，含 Step 2.5 時效稽核表、Step 3.5 紅隊清單是否已附入報告的檢查項）
+1. 跑品質檢查清單（s7-synthesis.md Step 3 內，含 Step 2 時效稽核表、Step 3.5 紅隊清單是否已附入報告的檢查項）
 2. **輸出格式：Markdown**——完稿並通過品質檢查後即為最終交付檔案，不再轉換成其他格式
 3. 檔名：`{公司}_{代號}_equity_research_{YYYYMMDD}.md`，存到使用者當前工作目錄下的 `outputs/` 資料夾（不存在則建立）
 

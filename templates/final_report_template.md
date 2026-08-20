@@ -40,10 +40,10 @@
 ## 資料完整性與查證紀錄（Data Integrity & Verification Log）
 （必要章節，非選配——記錄過程中攔截到的計算錯誤、資料分歧、與其他獨立來源的交叉比對結果、可追溯率統計。見 s7-synthesis.md Step 2.5）
 
-### 時效稽核表（Agent 3 Freshness Auditor，見 reference/freshness-agent.md）
+### 時效稽核表（Agent 2 Evidence Curator · Step 4 時效性掃描，見 reference/evidence-curator.md）
 （列出所有時效敏感數字的原始版本、二次查證結果、最終採用值與查證日期；不得省略或僅摘要）
 
-### 紅隊挑戰清單（Agent 4 Red Team Reviewer，見 reference/red-team-agent.md）
+### 紅隊挑戰清單（Agent 3 Red Team Reviewer，見 reference/red-team-agent.md）
 （列出全部挑戰項目與最終處理結果：採納修改／反駁及理由；找不到挑戰需說明四類攻擊各自的檢查結果）
 
 ## Data Gaps / Caveats

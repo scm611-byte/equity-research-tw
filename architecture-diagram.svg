@@ -1,6 +1,6 @@
-<svg viewBox="0 0 700 1130" width="350" height="565" xmlns="http://www.w3.org/2000/svg" role="img">
+<svg viewBox="0 0 700 1030" width="350" height="515" xmlns="http://www.w3.org/2000/svg" role="img">
 <title>Equity Research TW 架構流程圖</title>
-<desc>單次線性流程：統籌者接收輸入後，Agent 1 Data Researcher 提供質化與量化交叉驗證資料，供 S1~S6 六個分析模組使用；六模組完成後交由 Agent 2 Evidence Curator 彙整過濾，再交給 Agent 3 Freshness Auditor 對時效敏感數字做二次查證，S7 撰寫初稿後交給 Agent 4 Red Team Reviewer 以全新 context 對抗性複核，S7 逐項回應後完成品質把關，產出結構化 Markdown 報告，最終交付使用者，流程結束，不循環。版面採之字形排列以縮短高度，箭頭方向仍照上述順序前進。</desc>
+<desc>單次線性流程：統籌者接收輸入後，Agent 1 Data Researcher 提供質化與量化交叉驗證資料，供 S1~S6 六個分析模組使用；六模組完成後交由 Agent 2 Evidence Curator 彙整過濾並對時效敏感數字做二次查證（原本拆成獨立的 Freshness Auditor，後併回同一個 agent 的第二步驟），S7 撰寫初稿後交給 Agent 3 Red Team Reviewer 以全新 context 對抗性複核，S7 逐項回應後完成品質把關，產出結構化 Markdown 報告，最終交付使用者，流程結束，不循環。版面採之字形排列以縮短高度，箭頭方向仍照上述順序前進。</desc>
 
 <defs>
 <marker id="arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
@@ -8,7 +8,7 @@
 </marker>
 </defs>
 
-<rect x="0" y="0" width="700" height="1130" rx="28" fill="#EAF4FC"/>
+<rect x="0" y="0" width="700" height="1030" rx="28" fill="#EAF4FC"/>
 
 <!-- ===== Connectors (drawn first, sit behind boxes): backing pipe + main line+arrow ===== -->
 <!-- C1 Intake -> Agent1 (straight vertical, center col) -->
@@ -19,29 +19,25 @@
 <path d="M350,262 L350,296" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
 <path d="M350,262 L350,296" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
 
-<!-- C3 S1~S6 -> Agent2 (curved, center -> left col) -->
+<!-- C3 S1~S6 -> Agent2 Evidence Curator (curved, center -> left col) -->
 <path d="M350,472 C350,494 185,488 185,506" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
 <path d="M350,472 C350,494 185,488 185,506" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
 
-<!-- C4 Agent2 -> Agent3 (horizontal, row4 L -> R) -->
-<path d="M333,555 L367,555" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M333,555 L367,555" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+<!-- C4 Agent2 -> S7 draft (horizontal, row4 L -> R) -->
+<path d="M333,565 L367,565" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M333,565 L367,565" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
 
-<!-- C5 Agent3 -> S7draft (straight vertical, right col) -->
-<path d="M515,602 L515,636" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M515,602 L515,636" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+<!-- C5 S7 draft -> Agent3 RedTeam (curved, right col -> left col, down a row) -->
+<path d="M515,622 C515,644 185,638 185,662" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M515,622 C515,644 185,638 185,662" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
 
-<!-- C6 S7draft -> Agent4 (horizontal, row5 R -> L) -->
-<path d="M367,690 L333,690" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M367,690 L333,690" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+<!-- C6 Agent3 RedTeam -> S7 quality gate (horizontal, row5 L -> R) -->
+<path d="M333,715 L367,715" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M333,715 L367,715" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
 
-<!-- C7 Agent4 -> S7 quality gate (curved, left col -> center) -->
-<path d="M185,742 C185,764 350,758 350,776" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M185,742 C185,764 350,758 350,776" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- C8 S7 quality gate -> Deliver (straight vertical, center col) -->
-<path d="M350,872 L350,906" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M350,872 L350,906" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+<!-- C7 S7 quality gate -> Deliver (curved, right col -> center) -->
+<path d="M515,772 C515,790 350,786 350,806" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M515,772 C515,790 350,786 350,806" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
 
 <!-- ===== Row 1: Intake (full width, neutral/gray) ===== -->
 <rect x="40" y="40" width="620" height="90" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
@@ -63,41 +59,37 @@
 <rect x="65" y="418" width="570" height="30" rx="8" fill="#FFFFFF" stroke="#1D9E75" stroke-width="1"/>
 <text x="350" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">S3 Peer ／ S6 Thesis／Risk</text>
 
-<!-- ===== Row 4 Left: Agent 2 Evidence Curator (purple) ===== -->
-<rect x="40" y="510" width="290" height="90" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
-<text x="185" y="546" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#26215C">Agent 2</text>
-<text x="185" y="566" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#26215C">Evidence Curator</text>
-<text x="185" y="586" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3C3489">彙整、去重、跨模組衝突偵測</text>
+<!-- ===== Row 4 Left: Agent 2 Evidence Curator (purple, now includes freshness sweep) ===== -->
+<rect x="40" y="510" width="290" height="110" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+<text x="185" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#26215C">Agent 2</text>
+<text x="185" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#26215C">Evidence Curator</text>
+<text x="185" y="578" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#3C3489">彙整、去重、跨模組衝突偵測</text>
+<text x="185" y="594" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#3C3489">＋ 時效性掃描：數字是否為最新版本</text>
 
-<!-- ===== Row 4 Right: Agent 3 Freshness Auditor (amber, NEW) ===== -->
-<rect x="370" y="510" width="290" height="90" rx="14" fill="#FCF1DA" stroke="#B5760A" stroke-width="2"/>
-<text x="515" y="546" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#5C3B00">Agent 3</text>
-<text x="515" y="566" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5C3B00">Freshness Auditor</text>
-<text x="515" y="586" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#7A4E00">時效數字二次查證，揪出已過時版本</text>
+<!-- ===== Row 4 Right: S7 Draft (teal) ===== -->
+<rect x="370" y="510" width="290" height="110" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="515" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#04342C">S7 · Synthesis 初稿</text>
+<text x="515" y="586" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">漸進寫檔 ＋ 18K 自動續寫</text>
 
-<!-- ===== Row 5 Left: Agent 4 Red Team Reviewer (coral, NEW) ===== -->
-<rect x="40" y="640" width="290" height="100" rx="14" fill="#FBE7E1" stroke="#993C1D" stroke-width="2"/>
-<text x="185" y="672" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#5E2410">Agent 4</text>
-<text x="185" y="692" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5E2410">Red Team Reviewer</text>
-<text x="185" y="712" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#7A2E14">全新 context 對抗性複核（非自我審查）</text>
-<text x="185" y="727" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#7A2E14">反向論證／矛盾／過度自信／情境測試</text>
+<!-- ===== Row 5 Left: Agent 3 Red Team Reviewer (coral) ===== -->
+<rect x="40" y="662" width="290" height="110" rx="14" fill="#FBE7E1" stroke="#993C1D" stroke-width="2"/>
+<text x="185" y="692" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#5E2410">Agent 3</text>
+<text x="185" y="710" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5E2410">Red Team Reviewer</text>
+<text x="185" y="730" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#7A2E14">全新 context 對抗性複核（非自我審查）</text>
+<text x="185" y="746" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#7A2E14">反向論證／矛盾／過度自信／情境測試</text>
 
-<!-- ===== Row 5 Right: S7 Draft (teal) ===== -->
-<rect x="370" y="640" width="290" height="100" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
-<text x="515" y="682" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#04342C">S7 · Synthesis 初稿</text>
-<text x="515" y="708" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">漸進寫檔 ＋ 18K 自動續寫</text>
+<!-- ===== Row 5 Right: S7 Quality Gate (teal) ===== -->
+<rect x="370" y="662" width="290" height="110" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="515" y="706" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#04342C">S7 · 品質把關</text>
+<text x="515" y="728" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#085041">章節/引用檢查 ＋ 兩份稽核紀錄</text>
+<text x="515" y="744" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#085041">須附入報告</text>
 
-<!-- ===== Row 6: S7 Quality Gate (full width, teal) ===== -->
-<rect x="40" y="780" width="620" height="90" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
-<text x="350" y="818" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#04342C">S7 · 品質把關</text>
-<text x="350" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">章節/引用檢查 ＋ 時效稽核表／紅隊清單須附入報告</text>
-
-<!-- ===== Row 7: Deliver to user (full width, terminal, gray) ===== -->
-<rect x="40" y="910" width="620" height="80" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
-<text x="350" y="944" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2C2C2A">交付使用者</text>
-<text x="350" y="968" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">Markdown 報告 ＋ Executive Summary（流程結束）</text>
+<!-- ===== Row 6: Deliver to user (full width, terminal, gray) ===== -->
+<rect x="40" y="810" width="620" height="80" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
+<text x="350" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2C2C2A">交付使用者</text>
+<text x="350" y="868" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">Markdown 報告 ＋ Executive Summary（流程結束）</text>
 
 <!-- Title -->
-<text x="350" y="1042" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
-<text x="350" y="1066" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#185FA5">4-Agent + S1~S7</text>
+<text x="350" y="948" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
+<text x="350" y="972" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#185FA5">3-Agent + S1~S7</text>
 </svg>
