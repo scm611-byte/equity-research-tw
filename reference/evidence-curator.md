@@ -18,7 +18,7 @@ python3 ~/.claude/skills/deep-research/scripts/citation_manager.py register-sour
 既有的 `~/.claude/skills/deep-research/scripts/verify_claim_support.py` 與 `source_evaluator.py` 是設計給「文字 claim」用的。在這裡擴充驗證範圍到數字：
 
 1. 掃描六份 Handoff 裡所有標「單一來源，未交叉驗證」的數字 → 逐項評估是否為報告的關鍵數字（會被 S5 估值或 S6 論點引用）。若是關鍵數字但未交叉驗證，**退回給對應的 S 模組補做交叉驗證**，不要讓它直接流入 S7。
-2. 掃描標「FinMind+finlab 不一致，已用 MOPS 仲裁」的項目 → 確認 Handoff 裡有記下三個數字（FinMind／finlab／MOPS）與最終採用值，缺記錄的視為未完成驗證，退回。
+2. 掃描標「FinMind+finlab 不一致，已用 TWSE/TPEx OpenAPI 或 MOPS 仲裁」的項目 → 確認 Handoff 裡有記下三個數字（FinMind／finlab／官方仲裁來源）與最終採用值，缺記錄的視為未完成驗證，退回。
 3. 對於 S5 估值裡的假設（WACC、成長率等）→ 檢查是否每一項都有明列數值（不接受「合理假設」這種沒有數字的寫法）。
 
 ## Step 3：跨模組衝突偵測（移植自 V6-financial-analyst 的「代理人交鋒」規則）

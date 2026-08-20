@@ -38,12 +38,13 @@
 ## 資料來源
 
 - 質化資訊：WebSearch（產業新聞、法說會報導）
-- 量化數據：[FinMind](https://finmind.github.io/)（免費 API，財務報表／資產負債表／現金流量表／月營收／股價／本益比）
-- 官方仲裁：公開資訊觀測站（MOPS）人工核對（僅在交叉驗證出現分歧時觸發）
+- 量化數據（主要）：[FinMind](https://finmind.github.io/)（免費 API，財務報表／資產負債表／現金流量表／月營收／股價／本益比）
+- 量化數據（次要，選用）：[FinLab](https://ai.finlab.tw/)（需自行設定 API token）
+- 官方仲裁：[TWSE OpenAPI](https://openapi.twse.com.tw/)（上市公司）／[TPEx OpenAPI](https://www.tpex.org.tw/openapi/)（上櫃公司）——免註冊、免 token 的官方申報財報結構化資料，優先於人工核對；找不到對應端點時才退回公開資訊觀測站（MOPS）網頁人工核對
 
 ## 已知限制
 
-- 交叉驗證主要依賴 FinMind + WebSearch 官方公告雙軌確認
+- 交叉驗證主要依賴 FinMind + WebSearch 官方公告雙軌確認，TWSE／TPEx OpenAPI 官方仲裁多數端點只回傳當期／前一日快照，不支援歷史區間查詢
 - 財報資料庫（FinMind）可能落後公司實際法說會公告 1-2 季，需搭配 WebSearch 查證最新一季數字
 - EV/EBITDA、FCF Yield 等指標需額外的 EBITDA 拆解資料，目前尚未內建自動計算
 
