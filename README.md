@@ -6,18 +6,30 @@
 
 核心原則：S1～S6 只產出結構化 Evidence，只有 S7 撰寫完整敘事報告；每個關鍵數字都要走過交叉驗證（FinMind + WebSearch 官方公告交叉確認），不接受單一來源的網頁摘要直接當數字；時效敏感數字（分析師目標價等）另外走 Agent 3 二次查證是否為最新版本；初稿完成後由 Agent 4 以全新 context 做對抗性複核，避免同一 context 自我審查的確認偏誤。完整架構圖見上方 SVG。
 
+## 功能特色與優勢
+
+這個 skill 解決的核心問題：單一 LLM 一次性生成財報分析報告時，即使 prompt 寫得再仔細，仍難以在同一個生成過程裡，同時做到「查證每個數字」「發現數字已過時」「挑戰自己剛寫出的結論」——這些檢查需要獨立於生成過程之外的視角才有效。4-Agent 架構把這些檢查拆成獨立步驟，用實際比較測試（聯發科 2454、南亞科技 2408，皆與同條件的單一 LLM prompt 對照）驗證過以下優勢：
+
+- **抓到「兩個來源一致但都過時」的陷阱，這是單一交叉驗證抓不到的**：Agent 3 Freshness Auditor 專門查證分析師目標價、共識 EPS 等「時效敏感數字」是否已被更新版本取代，而不只是比對「來源之間是否一致」。實測案例：南亞科技報告曾查到瑞銀 2025 年 11 月的目標價（140 元），若未做時效二次查證會直接誤用這個已被基本面變化推翻的舊數字；聯發科報告則查到摩根士丹利的目標價存在多個時間點版本，Agent 3 主動標記「版本時效未完全確認」，選擇誠實揭露查無最新版本，而非捏造一個數字填滿表格。
+- **對抗性複核真的會推翻結論，不只是潤飾措辭**：Agent 4 Red Team Reviewer 用全新 context（不知道報告是怎麼寫出來的）審查初稿，逐一嘗試反向論證、揪未解釋矛盾、抓過度自信的單一來源主張、做情境壓力測試。實測案例：南亞科技初稿原本評等為 BUY，紅隊複核指出 Bear/Base 情境的風險報酬本身不對稱、核心估值假設僅單一來源未交叉驗證，S7 依規則逐項回應後，評等實質下修為「中性偏多」——這不是格式補強，是紅隊複核真的動搖並修正了報告的核心判斷。
+- **強制列出情境分析的具體假設，不接受「合理假設」帶過**：S5 Valuation Handoff 規定 WACC、成長率、本益比倍數等假設必須逐項附數字，這道結構性關卡讓「跳過情境分析、只列目標價彙整表」這種在時間壓力下容易發生的疏漏不會通過品質把關。
+- **每份報告都附可稽核的查證軌跡，而非只有結論**：「資料完整性與查證紀錄」章節固定包含交叉驗證結果、時效稽核表、紅隊挑戰清單與逐項處理結果，讀者可以自行核實查證與複核是否真的發生過、抓到了什麼問題，而不是只能相信報告自稱「已驗證」。
+
 ## 目錄結構
 
-- `SKILL.md` — 統籌者主檔，定義完整執行流程
-- `reference/data-researcher.md` — Agent 1 方法論（質化檢索 + 量化數據交叉驗證，含 FinMind dataset 使用注意事項）
-- `reference/evidence-curator.md` — Agent 2 方法論（證據彙整、跨模組衝突偵測規則）
-- `reference/freshness-agent.md` — Agent 3 方法論（時效敏感數字二次查證流程，時效稽核表格式）
-- `reference/red-team-agent.md` — Agent 4 方法論（對抗性複核四類攻擊框架，紅隊挑戰清單格式）
-- `reference/s7-synthesis.md` — S7 報告組裝、品質把關、Markdown 交付流程（含選配的 Word 轉換方式）
-- `reference/handoffs/*.md` — S1~S6 六個模組的結構化輸出格式定義
-- `templates/final_report_template.md` — 最終報告骨架
-- `scripts/cross_validate_tw_data.py` — FinMind 資料抓取與數值交叉比對工具
-- `scripts/validate_equity_report.py` — 財報分析報告專屬驗證腳本（章節完整性、引用/Bibliography 對應、URL 完整性、時效稽核表與紅隊清單是否存在）
+| 檔案 | 代理人／階段 | 目的 |
+|---|---|---|
+| `SKILL.md` | 統籌者（全流程） | 主檔，定義 Step 0～4 完整執行流程與架構總覽 |
+| `reference/data-researcher.md` | Agent 1 · Data Researcher | 質化檢索 + 台股量化數據交叉驗證方法論，含 FinMind dataset 使用注意事項 |
+| `reference/evidence-curator.md` | Agent 2 · Evidence Curator | 證據彙整、去重、跨模組衝突偵測（「代理人交鋒」）規則 |
+| `reference/freshness-agent.md` | Agent 3 · Freshness Auditor | 時效敏感數字二次查證流程、時效稽核表格式 |
+| `reference/red-team-agent.md` | Agent 4 · Red Team Reviewer | 對抗性複核四類攻擊框架、紅隊挑戰清單格式 |
+| `reference/s7-synthesis.md` | S7 · Synthesis | 報告組裝、18K 字自動續寫、品質把關、Markdown 交付流程（含選配的 Word 轉換方式） |
+| `reference/handoffs/*.md` | S1～S6 六個分析模組 | 各模組的結構化輸出格式定義（Source Notes 標籤前綴、欄位結構） |
+| `reference/personas/competitive-analyst.md` | S2 · Competitive（選用） | 護城河評分等競爭分析方法論深度參考，僅在資訊不足時讀取 |
+| `templates/final_report_template.md` | S7 · Synthesis | 最終報告骨架，含時效稽核表／紅隊挑戰清單章節位置 |
+| `scripts/cross_validate_tw_data.py` | Agent 1 · Data Researcher | FinMind API 資料抓取與數值交叉比對工具 |
+| `scripts/validate_equity_report.py` | S7 · 品質把關 | 財報分析報告專屬驗證腳本：章節完整性、引用／Bibliography 對應、URL 完整性、時效稽核表與紅隊清單是否存在 |
 
 ## 使用方式
 
