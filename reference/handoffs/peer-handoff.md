@@ -33,6 +33,6 @@ S3 PEER / COMPS HANDOFF
 ```
 
 ## 品質規則
-- 「來源／驗證狀態」欄位固定填三選一：`FinMind+finlab 一致` / `FinMind+finlab 不一致，已用 MOPS 仲裁` / `單一來源，未交叉驗證`。第三種狀態禁止用於 S5 估值的關鍵輸入，除非在 Data Gaps 中揭露。
+- 「來源／驗證狀態」欄位固定填三選一：`FinMind+finlab 一致` / `FinMind+finlab 不一致，已用 MOPS 仲裁` / `單一來源，未交叉驗證`。第三種狀態禁止用於 S5 估值的關鍵輸入，除非在資料缺口與限制中揭露。
 - 同業數量：Quick 模式至少 2 家，Standard/Deep 至少 3-5 家。
 - 若某指標任何一家同業缺值，填「N/A」並在 Comparability Limits 說明原因，不得留空白造成表格錯位。

@@ -130,4 +130,4 @@ S1～S6 全部完成後，讀取 `reference/evidence-curator.md` 執行，內部
 
 ## 輸出交付
 
-只回傳最終 Markdown 檔案路徑與一段 Executive Summary 摘要給使用者，除非使用者要求看中間各階段的 Handoff 內容。
+只回傳最終 Markdown 檔案路徑與一段 執行摘要給使用者，除非使用者要求看中間各階段的 Handoff 內容。

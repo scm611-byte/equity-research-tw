@@ -17,7 +17,7 @@ python3 ~/.claude/skills/deep-research/scripts/citation_manager.py init-run --ou
 python3 ~/.claude/skills/deep-research/scripts/citation_manager.py register-source --json '{...}' --dir [本次案件資料夾]
 ```
 
-去重規則：同一個來源（同一份財報、同一則新聞）在不同模組被引用時，合併成同一個 source_id，避免 Bibliography 出現重複條目。
+去重規則：同一個來源（同一份財報、同一則新聞）在不同模組被引用時，合併成同一個 source_id，避免參考資料出現重複條目。
 
 ## Step 2：數字驗證（擴充既有工具，不只驗證文字引用）
 

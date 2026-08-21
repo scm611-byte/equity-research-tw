@@ -31,7 +31,7 @@
 | `reference/personas/competitive-analyst.md` | S2 · Competitive（選用） | 護城河評分等競爭分析方法論深度參考，僅在資訊不足時讀取 |
 | `templates/final_report_template.md` | S7 · Synthesis | 最終報告骨架，含時效稽核表／紅隊挑戰清單章節位置 |
 | `scripts/cross_validate_tw_data.py` | Agent 1 · Data Researcher | FinMind API 資料抓取與數值交叉比對工具 |
-| `scripts/validate_equity_report.py` | S7 · 品質把關 | 財報分析報告專屬驗證腳本：章節完整性、引用／Bibliography 對應、URL 完整性、時效稽核表與紅隊清單是否存在 |
+| `scripts/validate_equity_report.py` | S7 · 品質把關 | 財報分析報告專屬驗證腳本：章節完整性、引用／參考資料對應、URL 完整性、時效稽核表與紅隊清單是否存在 |
 
 ## 使用方式
 

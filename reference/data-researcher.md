@@ -75,7 +75,7 @@ python3 ~/.claude/skills/equity-research-tw/scripts/cross_validate_tw_data.py co
 ```
 
 - 誤差在容許範圍內（預設 2%，可依欄位調整——股價类即時數據容許誤差可以放寬，財報數字建議收緊到 0.5%）→ 視為一致，Source Notes 標「FinMind+finlab 一致」
-- 誤差超出範圍，或只有一個來源可用 → 標「單一來源，未交叉驗證」，並在 Data Gaps 章節揭露
+- 誤差超出範圍，或只有一個來源可用 → 標「單一來源，未交叉驗證」，並在 資料缺口與限制章節揭露
 - 誤差超出範圍且兩個來源都有值 → **優先用上方第 3 節的 TWSE／TPEx OpenAPI 官方申報資料仲裁**（免人工，直接 curl 呼叫對應 `t187ap06`／`t187ap07` 端點取得官方數字）；只有在找不到對應端點（例如公司產業別分類不確定）時，才退回**人工用 WebFetch** 開啟 `https://mops.twse.com.tw/mops/#/web/home` 或 `https://mopsfin.twse.com.tw/` 核對，標「FinMind+finlab 不一致，已用 MOPS 官方 API／網頁仲裁」，並記錄三個數字供 Evidence Curator 追溯
 
 ## 分析師共識（Consensus，實測發現原本設計完全沒收集，屬明確缺口，v2 起補上）

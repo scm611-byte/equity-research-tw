@@ -17,19 +17,19 @@ import sys
 from pathlib import Path
 
 REQUIRED_SECTIONS = [
-    "Rating Summary",
-    "Executive Summary",
-    "Company Overview",
-    "Market & Sector View",
-    "Competitive Position",
-    "Peer Comparison",
-    "Financial Analysis",
-    "Valuation",
-    "Investment Thesis",
-    "Key Risks",
+    "評等摘要",
+    "執行摘要",
+    "公司概況",
+    "市場與產業展望",
+    "競爭地位",
+    "同業比較",
+    "財務分析",
+    "估值分析",
+    "投資論點",
+    "主要風險",
     "資料完整性與查證紀錄",
-    "Data Gaps / Caveats",
-    "Bibliography",
+    "資料缺口與限制",
+    "參考資料",
 ]
 
 PLACEHOLDER_PATTERNS = [
@@ -56,10 +56,10 @@ def check_placeholders(text: str):
 
 
 def check_citation_bibliography_match(text: str):
-    """正文引用編號集合，跟 Bibliography 條目編號集合是否一致（無缺漏、無多餘）"""
-    body_split = text.split("## Bibliography")
+    """正文引用編號集合，跟參考資料條目編號集合是否一致（無缺漏、無多餘）"""
+    body_split = text.split("## 參考資料")
     if len(body_split) < 2:
-        return None, None, "找不到 '## Bibliography' 標題（注意：標題必須是這個字，不是 '## Sources'）"
+        return None, None, "找不到 '## 參考資料' 標題（注意：標題必須是這個字，不是 '## Bibliography' 或 '## Sources'）"
     body, biblio = body_split[0], body_split[1]
 
     cited = set(int(n) for n in re.findall(r"\[(\d+)\]", body))
@@ -71,8 +71,8 @@ def check_citation_bibliography_match(text: str):
 
 
 def check_bibliography_urls(text: str):
-    """每條 Bibliography 條目是否都附了真實 URL（http/https），不是只有文字來源名稱"""
-    body_split = text.split("## Bibliography")
+    """每條參考資料條目是否都附了真實 URL（http/https），不是只有文字來源名稱"""
+    body_split = text.split("## 參考資料")
     if len(body_split) < 2:
         return []
     biblio_section = body_split[1].split("## ")[0]  # 到下一個 ## 標題前
@@ -128,13 +128,13 @@ def main():
         errors.append(biblio_err)
     else:
         if missing_biblio:
-            errors.append(f"正文引用了但 Bibliography 沒有對應條目: {sorted(missing_biblio)}")
+            errors.append(f"正文引用了但參考資料沒有對應條目: {sorted(missing_biblio)}")
         if extra_biblio:
-            warnings.append(f"Bibliography 有但正文沒引用到的條目（非必然錯誤，但檢查一下）: {sorted(extra_biblio)}")
+            warnings.append(f"參考資料有但正文沒引用到的條目（非必然錯誤，但檢查一下）: {sorted(extra_biblio)}")
 
     no_url = check_bibliography_urls(text)
     if no_url:
-        errors.append(f"以下 Bibliography 條目沒有附真實 URL，verify_citations.py 會判定為可疑: {no_url}")
+        errors.append(f"以下參考資料條目沒有附真實 URL: {no_url}")
 
     freshness_redteam_missing = check_freshness_and_redteam(text)
     if freshness_redteam_missing:
@@ -148,8 +148,8 @@ def main():
     print(f"約字數: {word_count}")
     print(f"章節檢查: {'PASS' if not missing_sections else 'FAIL'}")
     print(f"佔位符檢查: {'PASS' if not placeholder_hits else 'FAIL'}")
-    print(f"引用/Bibliography 對應: {'PASS' if not (biblio_err or missing_biblio) else 'FAIL'}")
-    print(f"Bibliography URL 完整性: {'PASS' if not no_url else 'FAIL'}")
+    print(f"引用/參考資料對應: {'PASS' if not (biblio_err or missing_biblio) else 'FAIL'}")
+    print(f"參考資料 URL 完整性: {'PASS' if not no_url else 'FAIL'}")
     print(f"時效稽核表／紅隊挑戰清單: {'PASS' if not freshness_redteam_missing else 'FAIL'}")
 
     if word_count > 18000:
