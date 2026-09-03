@@ -257,7 +257,8 @@ def main():
     print(f"正文流程用語洩漏檢查: {'PASS' if not process_leakage else 'FAIL'}")
 
     if word_count > 18000:
-        warnings.append("字數超過 18,000，應已觸發（或應觸發）自動續寫機制，確認 continuation_state 是否正確清理")
+        warnings.append("字數超過 18,000，代表 S1~S6 字數預算可能失控（Deep 模式 S7 目標為 8,000-15,000 字），"
+                        "請退回檢查各階段 Handoff 是否超出預算；自動續寫機制已於 2026-09 移除，不應出現 CONTINUE 標記")
 
     print()
     if errors:

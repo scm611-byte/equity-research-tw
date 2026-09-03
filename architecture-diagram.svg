@@ -1,95 +1,74 @@
-<svg viewBox="0 0 700 1030" width="350" height="515" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>Equity Research TW 架構流程圖</title>
-<desc>單次線性流程：統籌者接收輸入後，Agent 1 Data Researcher 提供質化與量化交叉驗證資料，供 S1~S6 六個分析模組使用；六模組完成後交由 Agent 2 Evidence Curator 彙整過濾並對時效敏感數字做二次查證（原本拆成獨立的 Freshness Auditor，後併回同一個 agent 的第二步驟），S7 撰寫初稿後交給 Agent 3 Red Team Reviewer 以全新 context 對抗性複核，S7 逐項回應後完成品質把關，產出結構化 Markdown 報告，最終交付使用者，流程結束，不循環。版面採之字形排列以縮短高度，箭頭方向仍照上述順序前進。</desc>
-
-<defs>
-<marker id="arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-<path d="M1.2 1.2 L10.5 6 L1.2 10.8 Q3.4 6 1.2 1.2 Z" fill="#1F4E79"/>
-</marker>
-</defs>
-
-<rect x="0" y="0" width="700" height="1030" rx="28" fill="#EAF4FC"/>
-
-<!-- ===== Connectors (drawn first, sit behind boxes): backing pipe + main line+arrow ===== -->
-<!-- C1 Intake -> Agent1 (straight vertical, center col) -->
-<path d="M350,132 L350,166" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M350,132 L350,166" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- C2 Agent1 -> S1~S6 (straight vertical, center col) -->
-<path d="M350,262 L350,296" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M350,262 L350,296" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- C3 S1~S6 -> Agent2 Evidence Curator (curved, center -> left col) -->
-<path d="M350,472 C350,494 185,488 185,506" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M350,472 C350,494 185,488 185,506" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- C4 Agent2 -> S7 draft (horizontal, row4 L -> R) -->
-<path d="M333,565 L367,565" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M333,565 L367,565" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- C5 S7 draft -> Agent3 RedTeam (curved, right col -> left col, down a row) -->
-<path d="M515,622 C515,644 185,638 185,662" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M515,622 C515,644 185,638 185,662" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- C6 Agent3 RedTeam -> S7 quality gate (horizontal, row5 L -> R) -->
-<path d="M333,715 L367,715" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M333,715 L367,715" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- C7 S7 quality gate -> Deliver (curved, right col -> center) -->
-<path d="M515,772 C515,790 350,786 350,806" stroke="#C9D7E4" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M515,772 C515,790 350,786 350,806" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
-
-<!-- ===== Row 1: Intake (full width, neutral/gray) ===== -->
-<rect x="40" y="40" width="620" height="90" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
-<text x="350" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#2C2C2A">統籌者 · Intake</text>
-<text x="350" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">公司／代號／深度模式（AskUserQuestion 確認）</text>
-
-<!-- ===== Row 2: Agent 1 Data Researcher (full width, purple) ===== -->
-<rect x="40" y="170" width="620" height="90" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
-<text x="350" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#26215C">Agent 1 · Data Researcher</text>
-<text x="350" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#3C3489">質化檢索 ＋ FinMind／WebSearch／TWSE·TPEx OpenAPI 交叉驗證</text>
-
-<!-- ===== Row 3: S1~S6 modules container (full width, teal) ===== -->
-<rect x="40" y="300" width="620" height="170" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
-<text x="350" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#04342C">S1~S6 · 分析模組（產出結構化 Handoff）</text>
-<rect x="65" y="342" width="570" height="30" rx="8" fill="#FFFFFF" stroke="#1D9E75" stroke-width="1"/>
-<text x="350" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">S1 Market ／ S4 Financial</text>
-<rect x="65" y="380" width="570" height="30" rx="8" fill="#FFFFFF" stroke="#1D9E75" stroke-width="1"/>
-<text x="350" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">S2 Competitive ／ S5 Valuation</text>
-<rect x="65" y="418" width="570" height="30" rx="8" fill="#FFFFFF" stroke="#1D9E75" stroke-width="1"/>
-<text x="350" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">S3 Peer ／ S6 Thesis／Risk</text>
-
-<!-- ===== Row 4 Left: Agent 2 Evidence Curator (purple, now includes freshness sweep) ===== -->
-<rect x="40" y="510" width="290" height="110" rx="14" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
-<text x="185" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#26215C">Agent 2</text>
-<text x="185" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#26215C">Evidence Curator</text>
-<text x="185" y="578" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#3C3489">彙整、去重、跨模組衝突偵測</text>
-<text x="185" y="594" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#3C3489">＋ 時效性掃描：數字是否為最新版本</text>
-
-<!-- ===== Row 4 Right: S7 Draft (teal) ===== -->
-<rect x="370" y="510" width="290" height="110" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
-<text x="515" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#04342C">S7 · Synthesis 初稿</text>
-<text x="515" y="586" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#085041">漸進寫檔 ＋ 18K 自動續寫</text>
-
-<!-- ===== Row 5 Left: Agent 3 Red Team Reviewer (coral) ===== -->
-<rect x="40" y="662" width="290" height="110" rx="14" fill="#FBE7E1" stroke="#993C1D" stroke-width="2"/>
-<text x="185" y="692" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#5E2410">Agent 3</text>
-<text x="185" y="710" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5E2410">Red Team Reviewer</text>
-<text x="185" y="730" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#7A2E14">全新 context 對抗性複核（非自我審查）</text>
-<text x="185" y="746" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#7A2E14">反向論證／矛盾／過度自信／情境測試</text>
-
-<!-- ===== Row 5 Right: S7 Quality Gate (teal) ===== -->
-<rect x="370" y="662" width="290" height="110" rx="14" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
-<text x="515" y="706" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#04342C">S7 · 品質把關</text>
-<text x="515" y="728" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#085041">章節/引用檢查 ＋ 兩份稽核紀錄</text>
-<text x="515" y="744" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#085041">須附入報告</text>
-
-<!-- ===== Row 6: Deliver to user (full width, terminal, gray) ===== -->
-<rect x="40" y="810" width="620" height="80" rx="14" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="2"/>
-<text x="350" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2C2C2A">交付使用者</text>
-<text x="350" y="868" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#444441">Markdown 報告 ＋ Executive Summary（流程結束）</text>
-
-<!-- Title -->
-<text x="350" y="948" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#0C2340">EQUITY RESEARCH TW</text>
-<text x="350" y="972" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#185FA5">3-Agent + S1~S7</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 880" width="1680" height="880">
+<title>equity-research-tw 架構流程圖</title>
+<desc>單次線性流程，不循環。統籌者接收使用者輸入（公司、代號、深度模式）後，Agent 1 Data Researcher 提供質化檢索與台股量化數據交叉驗證，供 S1 市場、S2 競爭、S3 同業、S4 財務、S5 估值、S6 論點六個分析模組使用；六模組僅輸出結構化 Handoff，不寫成品散文。接著由 Agent 2 Evidence Curator 執行 Step 1-3 彙整去重與跨模組衝突偵測，以及 Step 4 時效性掃描（揭露同期已知版本區間，不做「已確認最新」的斷言）。S7 Synthesis 以漸進寫檔方式撰寫初稿（每次不超過 5,000 字，不使用續寫接力機制），完成後交由 Agent 3 Red Team Reviewer 以獨立 context 執行對抗性複核，依反向論證、未解釋矛盾、過度自信主張、情境測試四類框架挑戰初稿；S7 逐項回應後定稿，複核過程只寫進查證紀錄章節、不留在正文。最後經 S7 品質把關交付 Markdown，「資料完整性與查證紀錄」章節必含時效稽核表、紅隊挑戰清單（表格化）、結論影響追蹤三個子項，目標佔全文 12 至 15%；交付前必須執行 validate_equity_report.py 與 check_number_consistency.py 兩支驗證腳本。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F4E79"/></marker></defs>
+<rect width="1680" height="880" fill="#FFFFFF"/>
+<text x="40" y="52" font-family="Heiti TC" font-size="26" font-weight="bold" fill="#1F4E79">equity-research-tw · 3-Agent + S1~S7 架構</text>
+<text x="40" y="80" font-family="Heiti TC" font-size="14" fill="#5A6B7B">台股財報分析報告產生流程　|　單次線性流程，不循環</text>
+<rect x="40" y="120" width="150" height="66" rx="10" fill="#F3F5F7" stroke="#5A6B7B" stroke-width="2"/>
+<text x="115" y="150" font-family="Heiti TC" font-size="14" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle">使用者輸入</text>
+<text x="115" y="170" font-family="Heiti TC" font-size="11" font-weight="normal" font-style="normal" fill="#5A6B7B" text-anchor="middle">公司／代號／模式</text>
+<path d="M196,153 L232,153" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="238" y="120" width="150" height="66" rx="10" fill="#F3F5F7" stroke="#5A6B7B" stroke-width="2"/>
+<text x="313" y="150" font-family="Heiti TC" font-size="15" font-weight="bold" font-style="normal" fill="#1F2937" text-anchor="middle">統籌者</text>
+<text x="313" y="170" font-family="Heiti TC" font-size="11" font-weight="normal" font-style="normal" fill="#5A6B7B" text-anchor="middle">Orchestrator</text>
+<rect x="438" y="120" width="470" height="66" rx="10" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="458" y="146" font-family="Heiti TC" font-size="15" font-weight="bold" font-style="normal" fill="#1F4E79" text-anchor="start">Agent 1 · Data Researcher</text>
+<text x="458" y="169" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#35506B" text-anchor="start">質化檢索 ＋ 台股量化數據交叉驗證（FinMind／TWSE OpenAPI）</text>
+<path d="M394,153 L432,153" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M673,192 L673,228" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="438" y="228" width="470" height="86" rx="10" fill="#FFFFFF" stroke="#1F4E79" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="458" y="252" font-family="Heiti TC" font-size="12.5" font-weight="bold" font-style="normal" fill="#1F4E79" text-anchor="start">S1～S6 六個分析模組（只輸出結構化 Handoff，不寫成品散文）</text>
+<rect x="452" y="266" width="68" height="32" rx="5" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="486" y="287" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F4E79" text-anchor="middle">S1 市場</text>
+<rect x="528" y="266" width="68" height="32" rx="5" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="562" y="287" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F4E79" text-anchor="middle">S2 競爭</text>
+<rect x="604" y="266" width="68" height="32" rx="5" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="638" y="287" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F4E79" text-anchor="middle">S3 同業</text>
+<rect x="680" y="266" width="68" height="32" rx="5" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="714" y="287" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F4E79" text-anchor="middle">S4 財務</text>
+<rect x="756" y="266" width="68" height="32" rx="5" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="790" y="287" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F4E79" text-anchor="middle">S5 估值</text>
+<rect x="832" y="266" width="68" height="32" rx="5" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="866" y="287" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F4E79" text-anchor="middle">S6 論點</text>
+<path d="M673,320 L673,356" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="438" y="356" width="470" height="92" rx="10" fill="#FFF4E6" stroke="#B8722A" stroke-width="2"/>
+<text x="458" y="382" font-family="Heiti TC" font-size="15" font-weight="bold" font-style="normal" fill="#8A4E10" text-anchor="start">Agent 2 · Evidence Curator</text>
+<text x="458" y="404" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#6B4A23" text-anchor="start">Step 1-3　彙整六份 Handoff／去重／驗證數字／跨模組衝突偵測</text>
+<text x="458" y="426" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#6B4A23" text-anchor="start">Step 4　時效性掃描：揭露同期已知版本區間，不做「已確認最新」斷言</text>
+<path d="M673,454 L673,490" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="438" y="490" width="470" height="66" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="458" y="517" font-family="Heiti TC" font-size="15" font-weight="bold" font-style="normal" fill="#04342C" text-anchor="start">S7 · Synthesis 初稿</text>
+<text x="458" y="539" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#085041" text-anchor="start">漸進寫檔（每次 ≤5,000 字）　不使用續寫接力機制</text>
+<path d="M914,523 L978,523" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="984" y="456" width="340" height="134" rx="10" fill="#FBE7E1" stroke="#993C1D" stroke-width="2"/>
+<text x="1004" y="482" font-family="Heiti TC" font-size="15" font-weight="bold" font-style="normal" fill="#7A2E14" text-anchor="start">Agent 3 · Red Team Reviewer</text>
+<text x="1004" y="502" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="italic" fill="#7A2E14" text-anchor="start">獨立 context 執行，不知悉生成過程</text>
+<rect x="1004" y="514" width="158" height="28" rx="5" fill="#FFFFFF" stroke="#993C1D" stroke-width="2"/>
+<text x="1083" y="533" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#7A2E14" text-anchor="middle">反向論證</text>
+<rect x="1174" y="514" width="158" height="28" rx="5" fill="#FFFFFF" stroke="#993C1D" stroke-width="2"/>
+<text x="1253" y="533" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#7A2E14" text-anchor="middle">未解釋矛盾</text>
+<rect x="1004" y="550" width="158" height="28" rx="5" fill="#FFFFFF" stroke="#993C1D" stroke-width="2"/>
+<text x="1083" y="569" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#7A2E14" text-anchor="middle">過度自信主張</text>
+<rect x="1174" y="550" width="158" height="28" rx="5" fill="#FFFFFF" stroke="#993C1D" stroke-width="2"/>
+<text x="1253" y="569" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#7A2E14" text-anchor="middle">情境測試</text>
+<path d="M1154,590 C1154,640 700,640 673,560" stroke="#993C1D" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="920" y="642" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#7A2E14" text-anchor="start">S7 逐項回應後定稿（複核過程只寫進查證紀錄章節，不留在正文）</text>
+<rect x="438" y="686" width="470" height="96" rx="10" fill="#EDF7F1" stroke="#2E7D4F" stroke-width="2"/>
+<text x="458" y="712" font-family="Heiti TC" font-size="15" font-weight="bold" font-style="normal" fill="#1F5C36" text-anchor="start">S7 品質把關 → 交付 Markdown</text>
+<text x="458" y="734" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#1F5C36" text-anchor="start">「資料完整性與查證紀錄」章節必含三子項（目標佔全文 12–15%）：</text>
+<text x="458" y="756" font-family="Heiti TC" font-size="12" font-weight="bold" font-style="normal" fill="#1F5C36" text-anchor="start">時效稽核表　·　紅隊挑戰清單（表格化）　·　結論影響追蹤</text>
+<rect x="984" y="686" width="340" height="96" rx="10" fill="#F3F5F7" stroke="#5A6B7B" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="1004" y="711" font-family="Heiti TC" font-size="13" font-weight="bold" font-style="normal" fill="#3D4C5A" text-anchor="start">交付前必跑</text>
+<text x="1004" y="734" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#3D4C5A" text-anchor="start">validate_equity_report.py</text>
+<text x="1004" y="754" font-family="Heiti TC" font-size="11.5" font-weight="normal" font-style="normal" fill="#3D4C5A" text-anchor="start">check_number_consistency.py</text>
+<path d="M914,734 L978,734" stroke="#1F4E79" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="832" width="18" height="18" rx="4" fill="#E8F1FA" stroke="#1F4E79" stroke-width="2"/>
+<text x="66" y="846" font-family="Heiti TC" font-size="12" font-weight="normal" font-style="normal" fill="#3D4C5A" text-anchor="start">Agent 1 · 資料檢索與驗證</text>
+<rect x="435" y="832" width="18" height="18" rx="4" fill="#FFF4E6" stroke="#B8722A" stroke-width="2"/>
+<text x="461" y="846" font-family="Heiti TC" font-size="12" font-weight="normal" font-style="normal" fill="#3D4C5A" text-anchor="start">Agent 2 · 證據彙整與時效掃描</text>
+<rect x="830" y="832" width="18" height="18" rx="4" fill="#FBE7E1" stroke="#993C1D" stroke-width="2"/>
+<text x="856" y="846" font-family="Heiti TC" font-size="12" font-weight="normal" font-style="normal" fill="#3D4C5A" text-anchor="start">Agent 3 · 獨立對抗性複核</text>
+<rect x="1225" y="832" width="18" height="18" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<text x="1251" y="846" font-family="Heiti TC" font-size="12" font-weight="normal" font-style="normal" fill="#3D4C5A" text-anchor="start">S7 · 撰寫與交付</text>
 </svg>
