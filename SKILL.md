@@ -30,7 +30,7 @@ allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuesti
                 │   設計沿革說明）
                 │
                 ├─ S7 Synthesis / Report 初稿（見 reference/s7-synthesis.md）
-                │   漸進寫檔 + 18,000 字自動續寫
+                │   漸進寫檔（每次 ≤5,000 字）
                 │
                 ├─ Agent 3: Red Team Reviewer（見 reference/red-team-agent.md）
                 │   用 Task 工具 spawn 全新 context 審查初稿，找反向論證／矛盾／過度自信主張／
@@ -60,7 +60,9 @@ allowed-tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Task, AskUserQuesti
 | Standard（預設） | 800-1,200 字 | 1,000-1,500 字 | 4,000-8,000 字 |
 | Deep | 1,200-1,800 字 | 1,500-2,200 字 | 8,000-15,000 字 |
 
-任何模式，S7 若超過 18,000 字，一律觸發自動續寫（見 s7-synthesis.md），不得因為字數大就省略章節或用「...(內容過長省略)」之類的佔位符。
+任何模式都不得因為字數大就省略章節，或用「...(內容過長省略)」「<!-- CONTINUE -->」之類的佔位符中斷交付。
+
+**2026-09 變更**：原「S7 超過 18,000 字觸發自動續寫」機制已移除（8 家樣本實測 0/8 觸發、且唯一一次作動是額度耗盡時被誤用為逃生口，產出殘缺報告，詳見 s7-synthesis.md Step 2）。現行規則為：S7 若寫到接近 18,000 字，代表 S1～S6 字數預算失控，應退回檢查各階段 Handoff 是否超出上表預算。
 
 ---
 
@@ -105,8 +107,8 @@ S1～S6 全部完成後，讀取 `reference/evidence-curator.md` 執行，內部
 ## Step 3：S7 — Synthesis / Report
 
 讀取 `reference/s7-synthesis.md` 執行：
-1. 用 `templates/final_report_template.md` 為骨架，逐段 Write/Edit 寫入檔案（每次 ≤2,000 字），寫出**初稿**
-2. 累計超過 18,000 字 → 觸發自動續寫（spawn 新 agent，狀態存檔）
+1. 用 `templates/final_report_template.md` 為骨架，逐段 Write/Edit 寫入檔案（每次 ≤5,000 字），寫出**初稿**
+2. 不使用續寫接力機制；若字數逼近 18,000 字，退回檢查 S1～S6 的 Handoff 是否超出字數預算
 
 ---
 
