@@ -16,6 +16,16 @@
 用法：
   python3 check_number_consistency.py --report [path]
   python3 check_number_consistency.py --report [path] --min-occurrences 2
+
+已知殘留限制（2026-09，川湖 2059 測試批次實測後記錄，已修正三類、刻意不追殺的一類）：
+已修正：參考文獻編號 [19] 誤判為數值、月份「8月」誤判為數值、累計加總敘事
+（「累計110.96元，再增50.24元，累計161.2元」）誤判為同期矛盾、LTM 未被辨識為期間
+標記導致誤貼「單季」標籤、期間標記抓成整段上下文第一個而非離數字最近的那個。
+仍會殘留：公式／表格列裡「指標名稱)＝結果」這種寫法，「結果」有時會被誤判成該指標
+本身的另一個數值（例：「14.16×15.21(LTM EPS)＝215.4元」，215.4 是算出來的股價不是
+EPS，仍可能被誤抓）。這是刻意不修的取捨：唯一可靠的排除方式是「跳過緊接在＝號後面
+的數字」，但這樣會連帶漏掉「毛利率＝24.8%」這種直接寫法的真實數值，兩害相權，選擇
+保留少量誤報，而不是犧牲抓真錯誤的能力。
 """
 
 import argparse
@@ -33,7 +43,18 @@ METRICS = [
 
 # 抓數字：支援 1,234.5 / 12.3% / 1.23億 / 3,800元
 # (?<![\d,.]) 確保不從逗號數字中間切入（否則 81,031 會被誤抓成 031）
-NUM = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(%|％|億元|億|元|倍|pp|個百分點)?")
+# (?![\d]*\s*[月日]) 排除「8月」「15日」這類日期用數字，不是指標數值
+NUM = re.compile(
+    r"(?<![\d,.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+    r"(?!\s*[月日])\s*(%|％|億元|億|元|倍|pp|個百分點)?"
+)
+
+# 「[19]」「[19][20]」這類參考文獻編號，數字上下文若緊貼方括號，一律排除
+CITATION = re.compile(r"\[\s*\d+(?:\]\s*\[\s*\d+)*\s*\]")
+
+# 累計/加總語境關鍵詞：句子裡出現這些詞時，多個數值多半是「A+B=C」的敘事關係，
+# 不是同一期間的矛盾版本（例：「累計110.96元，7月再增50.24元，累計前七月161.2元」）
+CUMULATIVE_HINTS = ["累計", "再增", "自結", "加計", "合計", "加上", "累加", "計入"]
 
 # 這些章節本來就會並列多個版本或多家公司數字，屬於刻意揭露／合理並存，不列為衝突
 EXEMPT_SECTIONS = ["資料完整性與查證紀錄", "時效稽核表", "紅隊挑戰清單",
@@ -41,7 +62,7 @@ EXEMPT_SECTIONS = ["資料完整性與查證紀錄", "時效稽核表", "紅隊�
                    "同業比較", "競爭地位"]
 
 # 期間標記：同一指標若分屬不同期間，數值不同屬正常
-PERIOD = re.compile(r"(20\d{2}\s*年?(?:上半年|下半年|全年)?(?:第[一二三四]季)?|[1-4]H\d{2}|H[12]|Q[1-4]|20\d{2}Q[1-4]|TTM|近四季|單季|全年|上半年)")
+PERIOD = re.compile(r"(20\d{2}\s*年?(?:上半年|下半年|全年)?(?:第[一二三四]季)?|[1-4]H\d{2}|H[12]|Q[1-4]|20\d{2}Q[1-4]|TTM|LTM|近四季|單季|全年|上半年)")
 
 
 def split_sections(text):
@@ -63,27 +84,53 @@ def is_exempt(title):
 
 
 def extract(text, window=40):
-    """回傳 {(metric, unit): {value: [context, ...]}}"""
+    """回傳 {(metric, unit): {value: [context, is_cumulative], ...}}"""
+    # 先把所有引用括號位置標記出來，數字落在這個範圍內的一律不採用
+    citation_spans = [(m.start(), m.end()) for m in CITATION.finditer(text)]
+
+    def in_citation(pos):
+        return any(s <= pos < e for s, e in citation_spans)
+
     found = defaultdict(lambda: defaultdict(list))
     for m in METRICS:
         for hit in re.finditer(re.escape(m), text):
             seg = text[hit.end(): hit.end() + window]
-            nm = NUM.search(seg)
-            if not nm:
-                continue
-            val, unit = nm.group(1), nm.group(2) or ""
-            # 過濾明顯不是數值的情形（年份、編號）
-            plain = val.replace(",", "")
-            try:
-                f = float(plain)
-            except ValueError:
-                continue
-            if unit == "" and (1900 < f < 2100):   # 像年份
+            for nm in NUM.finditer(seg):
+                abs_pos = hit.end() + nm.start()
+                if in_citation(abs_pos):
+                    continue  # 跳過參考文獻編號，換下一個候選數字
+                val, unit = nm.group(1), nm.group(2) or ""
+                plain = val.replace(",", "")
+                try:
+                    f = float(plain)
+                except ValueError:
+                    continue
+                if unit == "" and (1900 < f < 2100):   # 像年份
+                    continue
+                # 沒有單位、且是個位數/十位數的裸數字，多半是誤抓（月份、清單編號等），
+                # 真正的指標數值幾乎不會以無單位的個位數呈現
+                if unit == "" and f < 100:
+                    continue
+                break  # 找到第一個有效候選就停止，不繼續掃描 seg 內其他數字
+            else:
                 continue
             ctx = text[max(0, hit.start() - 30): hit.end() + window].replace("\n", " ")
-            pm = PERIOD.findall(ctx)
-            period = pm[0] if pm else "(未標期間)"
-            found[(m, unit)][val].append((ctx.strip(), period))
+            # 期間標記要抓「離這個數字最近」的那一個，不是整段上下文裡第一個出現的。
+            # 一句話常常橫跨好幾個年份（「2022年X億，2023年因...降至Y億」），若用整段
+            # ctx 找第一個年份，Y 會被誤貼上 2022 年的標籤。改成只在數字前方一小段（同一
+            # 分句範圍，遇到「，」「。」「；」就不再往前找）裡找最近的期間標記。
+            local_start_num = nm.end()  # nm 相對於 seg 的結束位置
+            before_num = text[max(0, abs_pos - 20): abs_pos]
+            cut = max((before_num.rfind(c) for c in "，。；"), default=-1)
+            local = before_num[cut + 1:]
+            pm_local = PERIOD.findall(local)
+            if pm_local:
+                period = pm_local[-1]
+            else:
+                pm = PERIOD.findall(ctx)
+                period = pm[0] if pm else "(未標期間)"
+            is_cum = any(k in ctx for k in CUMULATIVE_HINTS)
+            found[(m, unit)][val].append((ctx.strip(), period, is_cum))
     return found
 
 
@@ -122,13 +169,23 @@ def main():
 
     # 風險分級：同一指標＋同一期間卻出現不同數值 → 高風險（真正的矛盾）
     #           各數值分屬不同期間 → 待確認（多半是正常的期間差異）
+    # 累計語境豁免：若「同一期間、不同值」的那幾筆裡，任一筆的上下文含累計/再增等關鍵詞
+    # （見 CUMULATIVE_HINTS），代表這是「A+B=C」的加總敘事而非矛盾版本，降級為待確認。
     high, review = [], []
     for metric, unit, vals in issues:
         by_period = {}
         for v, items in vals.items():
-            for _, per in items:
-                by_period.setdefault(per, set()).add(v)
-        clash = {p: vs for p, vs in by_period.items() if p != "(未標期間)" and len(vs) > 1}
+            for _, per, is_cum in items:
+                by_period.setdefault(per, {}).setdefault(v, False)
+                by_period[per][v] = by_period[per][v] or is_cum
+
+        clash = {}
+        for p, vmap in by_period.items():
+            if p == "(未標期間)" or len(vmap) <= 1:
+                continue
+            if any(vmap.values()):   # 這個期間內任一數值帶有累計語境提示 → 視為加總敘事，不算衝突
+                continue
+            clash[p] = set(vmap.keys())
         (high if clash else review).append((metric, unit, vals, clash))
 
     def dump(group, tag):
@@ -139,8 +196,9 @@ def main():
                 for per, vs in clash.items():
                     print(f"    ⚠ 同屬「{per}」卻有 {len(vs)} 個不同值：{'、'.join(sorted(vs))}{unit}")
             for v, items in sorted(vals.items(), key=lambda x: -len(x[1])):
-                periods = sorted({p for _, p in items})
-                print(f"    {v}{unit}  出現 {len(items)} 次  期間：{'、'.join(periods)}")
+                periods = sorted({p for _, p, _ in items})
+                cum = "（含累計語境）" if any(c for _, _, c in items) else ""
+                print(f"    {v}{unit}  出現 {len(items)} 次  期間：{'、'.join(periods)}{cum}")
                 print(f"      例：…{items[0][0][:74]}…")
             print()
 
