@@ -17,10 +17,13 @@
   python3 check_number_consistency.py --report [path]
   python3 check_number_consistency.py --report [path] --min-occurrences 2
 
-已知殘留限制（2026-09，川湖 2059 測試批次實測後記錄，已修正三類、刻意不追殺的一類）：
+已知殘留限制（2026-09，川湖 2059、勤誠 8210 測試批次實測後記錄，已修正四類、刻意不追殺的一類）：
 已修正：參考文獻編號 [19] 誤判為數值、月份「8月」誤判為數值、累計加總敘事
 （「累計110.96元，再增50.24元，累計161.2元」）誤判為同期矛盾、LTM 未被辨識為期間
-標記導致誤貼「單季」標籤、期間標記抓成整段上下文第一個而非離數字最近的那個。
+標記導致誤貼「單季」標籤、期間標記抓成整段上下文第一個而非離數字最近的那個、
+DCF／估值章節裡 Bear/Base/Bull 情境分析並列數值（例：「Bear情境（…2027-29成長率
+10%…）；Bull情境（…2027-29成長率28%…）」）因同句提及同一年份被誤判為同期矛盾
+（見 SCENARIO_HINTS）。
 仍會殘留：公式／表格列裡「指標名稱)＝結果」這種寫法，「結果」有時會被誤判成該指標
 本身的另一個數值（例：「14.16×15.21(LTM EPS)＝215.4元」，215.4 是算出來的股價不是
 EPS，仍可能被誤抓）。這是刻意不修的取捨：唯一可靠的排除方式是「跳過緊接在＝號後面
@@ -55,6 +58,13 @@ CITATION = re.compile(r"\[\s*\d+(?:\]\s*\[\s*\d+)*\s*\]")
 # 累計/加總語境關鍵詞：句子裡出現這些詞時，多個數值多半是「A+B=C」的敘事關係，
 # 不是同一期間的矛盾版本（例：「累計110.96元，7月再增50.24元，累計前七月161.2元」）
 CUMULATIVE_HINTS = ["累計", "再增", "自結", "加計", "合計", "加上", "累加", "計入"]
+
+# 情境分析語境關鍵詞：DCF／估值章節常見「Bear情境（…）；Bull情境（…）」並列寫法，
+# 這些數值本來就「設計上就該不同」，不是矛盾版本。句子裡常同時提到同一年份
+# （例：「Bear情境（…2027-29成長率10%…）；Bull情境（…2027-29成長率28%…）」），
+# 導致期間標記都抓到「2027」而被誤判為同期矛盾。
+SCENARIO_HINTS = ["Bear", "Base", "Bull", "悲觀情境", "樂觀情境", "保守情境",
+                  "基準情境", "情境（", "情境(", "情境一", "情境二", "情境三"]
 
 # 這些章節本來就會並列多個版本或多家公司數字，屬於刻意揭露／合理並存，不列為衝突
 EXEMPT_SECTIONS = ["資料完整性與查證紀錄", "時效稽核表", "紅隊挑戰清單",
@@ -130,7 +140,8 @@ def extract(text, window=40):
                 pm = PERIOD.findall(ctx)
                 period = pm[0] if pm else "(未標期間)"
             is_cum = any(k in ctx for k in CUMULATIVE_HINTS)
-            found[(m, unit)][val].append((ctx.strip(), period, is_cum))
+            is_scen = any(k in ctx for k in SCENARIO_HINTS)
+            found[(m, unit)][val].append((ctx.strip(), period, is_cum, is_scen))
     return found
 
 
@@ -169,15 +180,16 @@ def main():
 
     # 風險分級：同一指標＋同一期間卻出現不同數值 → 高風險（真正的矛盾）
     #           各數值分屬不同期間 → 待確認（多半是正常的期間差異）
-    # 累計語境豁免：若「同一期間、不同值」的那幾筆裡，任一筆的上下文含累計/再增等關鍵詞
-    # （見 CUMULATIVE_HINTS），代表這是「A+B=C」的加總敘事而非矛盾版本，降級為待確認。
+    # 累計語境／情境分析語境豁免：若「同一期間、不同值」的那幾筆裡，任一筆的上下文含
+    # 累計/再增等關鍵詞（CUMULATIVE_HINTS，A+B=C 加總敘事）或 Bear/Base/Bull 等情境
+    # 關鍵詞（SCENARIO_HINTS，情境分析本來就該給不同數值），降級為待確認而非高風險。
     high, review = [], []
     for metric, unit, vals in issues:
         by_period = {}
         for v, items in vals.items():
-            for _, per, is_cum in items:
+            for _, per, is_cum, is_scen in items:
                 by_period.setdefault(per, {}).setdefault(v, False)
-                by_period[per][v] = by_period[per][v] or is_cum
+                by_period[per][v] = by_period[per][v] or is_cum or is_scen
 
         clash = {}
         for p, vmap in by_period.items():
@@ -196,8 +208,13 @@ def main():
                 for per, vs in clash.items():
                     print(f"    ⚠ 同屬「{per}」卻有 {len(vs)} 個不同值：{'、'.join(sorted(vs))}{unit}")
             for v, items in sorted(vals.items(), key=lambda x: -len(x[1])):
-                periods = sorted({p for _, p, _ in items})
-                cum = "（含累計語境）" if any(c for _, _, c in items) else ""
+                periods = sorted({p for _, p, _, _ in items})
+                tags = []
+                if any(c for _, _, c, _ in items):
+                    tags.append("含累計語境")
+                if any(s for _, _, _, s in items):
+                    tags.append("含情境分析語境")
+                cum = f"（{'、'.join(tags)}）" if tags else ""
                 print(f"    {v}{unit}  出現 {len(items)} 次  期間：{'、'.join(periods)}{cum}")
                 print(f"      例：…{items[0][0][:74]}…")
             print()
