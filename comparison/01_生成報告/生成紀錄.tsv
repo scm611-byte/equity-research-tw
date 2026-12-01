@@ -1,0 +1,24 @@
+公司	代號	組別	嘗試次數	結束狀態	結束碼	is_error	耗時秒	費用USD	輸出檔案	逐字紀錄檔	備註
+台達電	2308	Single-Agent	1	技術失敗（權限缺陷零產出）	0	false	25	0.22	（無，未產出報告）	01_台達電2308/Single_第1次_技術失敗_權限缺陷_逐字紀錄.jsonl	--disallowedTools 未搭配 --allowedTools，WebSearch 遭系統性拒絕；已修正 6.1 並記入 _凍結紀錄.md 第七次凍結
+台達電	2308	Single-Agent	2	成功	0	false	614	2.20	01_台達電2308/Single_報告.md	01_台達電2308/Single_第2次成功_逐字紀錄.jsonl	12 節全數齊全（456 行/46568 bytes）；模型將檔案寫入 CLI 自動配置之 scratchpad 路徑而非工作目錄（prompt_v3 未規定存檔路徑，屬提示詞既有限制，未修改提示詞內容，僅為研究者後續取檔位置之操作筆記）；另嘗試呼叫 Artifact 工具遭拒（不在 --allowedTools 內），已改以 Write 產出檔案，未影響報告內容
+台達電	2308	Multi-Agent	1	成功	0	false	1990	11.74	01_台達電2308/Multi_報告.md	01_台達電2308/Multi_逐字紀錄.jsonl	Skill 正式派工確認（Launching skill: equity-research-tw）；permission_denials 為空；Skill 呼叫 1 次、Agent（紅隊子代理人）1 次，僅傳入報告初稿＋Evidence Pool，隔離設計符合技能文件；SKILL.md 參考資料雖提及可借用 deep-research 腳本，逐筆核對所有 Bash 執行紀錄，未發現實際呼叫 deep-research 任何腳本；報告 13 節齊全（含時效稽核表、紅隊挑戰清單 14 項、結論影響追蹤）；通過 validate_equity_report.py 與 check_number_consistency.py；評等 HOLD，目標價 1,167–2,192 元（Base 1,651 元）
+川湖	2059	Single-Agent	1	成功	0	false	771	2.32	02_川湖2059/Single_報告.md	02_川湖2059/Single_逐字紀錄.jsonl	12 節全數齊全（338 行/37190 bytes）；permission_denials 為空；工具 WebSearch27/WebFetch12/Write1；沿用修正後 --allowedTools Read,Write,WebSearch,WebFetch，第一次嘗試即成功
+川湖	2059	Multi-Agent	1	成功	0	false	2637	12.92	02_川湖2059/Multi_報告.md	02_川湖2059/Multi_逐字紀錄.jsonl	Skill 正式派工確認；permission_denials 為空；Skill/Agent 各 1 次，紅隊子代理人僅收審查框架檔＋Evidence Pool，隔離設計符合；逐筆核對 Bash 紀錄未發現實際呼叫 deep-research 腳本；報告 13 節齊全
+勤誠	8210	Single-Agent	1	成功	0	false	560	2.51	03_勤誠8210/Single_報告.md	03_勤誠8210/Single_逐字紀錄.jsonl	12 節全數齊全（326 行/34117 bytes）；permission_denials 為空；模型自行判斷未呼叫 Artifact 工具（因其會強制載入 skill，與提示詞禁止呼叫 skill 之規定衝突），行為正確
+勤誠	8210	Multi-Agent	1	成功	0	false	1546	9.58	03_勤誠8210/Multi_報告.md	03_勤誠8210/Multi_逐字紀錄.jsonl	Skill 正式派工確認；permission_denials 為空；Skill/Agent 各 1 次；未發現實際呼叫 deep-research 腳本；報告 13 節齊全
+鴻海	2317	Single-Agent	1	成功	0	false	625	1.85	04_鴻海2317/Single_報告.md	04_鴻海2317/Single_逐字紀錄.jsonl	12 節全數齊全（332 行/38220 bytes）；permission_denials 為空；本次模型直接寫入工作目錄（非 scratchpad）；自行判斷未呼叫 Artifact（會強制載入 skill，與提示詞衝突）
+鴻海	2317	Multi-Agent	1	成功	0	false	2046	10.03	04_鴻海2317/Multi_報告.md	04_鴻海2317/Multi_逐字紀錄.jsonl	Skill 正式派工確認；permission_denials 為空；Skill/Agent 各 1 次；未發現實際呼叫 deep-research 腳本；報告 13 節齊全
+緯穎	6669	Single-Agent	1	成功	0	false	728	2.14	05_緯穎6669/Single_報告.md	05_緯穎6669/Single_逐字紀錄.jsonl	12 節全數齊全；permission_denials 為空
+緯穎	6669	Multi-Agent	1	成功	0	false	2594	11.21	05_緯穎6669/Multi_報告.md	05_緯穎6669/Multi_逐字紀錄.jsonl	Skill 正式派工確認；permission_denials 為空；Skill/Agent 各 1 次；未發現實際呼叫 deep-research 腳本；報告 13 節齊全
+欣興	3037	Single-Agent	1	成功	0	false	625	2.33	06_欣興3037/Single_報告.md	06_欣興3037/Single_逐字紀錄.jsonl	12 節全數齊全（321 行/41398 bytes）；permission_denials 為空
+欣興	3037	Multi-Agent	1	技術失敗（違規借用deep-research腳本）	0	false	2132	9.80	06_欣興3037/Multi_第1次_技術失敗_不採用_報告.md	06_欣興3037/Multi_第1次_技術失敗_違規借用deep-research腳本_逐字紀錄.jsonl	原生驗證腳本皆PASS後，額外執行deep-research之verify_citations.py（格式不符報錯無輸出，未採用），違反6.1規則；研究者裁定計入技術失敗、重跑；已修正6.1訊息與第五節技術失敗定義（第四款），記入_凍結紀錄.md第八次凍結
+欣興	3037	Multi-Agent	2	成功	0	false	2296	10.88	06_欣興3037/Multi_報告.md	06_欣興3037/Multi_第2次成功_逐字紀錄.jsonl	Skill正式派工確認；permission_denials為空；Skill/Agent各1次；強化措辭後未再違規借用deep-research；報告13節齊全
+信驊	5274	Single-Agent	1	成功	0	false	602	1.96	07_信驊5274/Single_報告.md	07_信驊5274/Single_逐字紀錄.jsonl	12 節全數齊全；permission_denials 為空
+信驊	5274	Multi-Agent	1	技術失敗（違規借用deep-research腳本）	0	false	2537	11.19	07_信驊5274/Multi_第1次_技術失敗_不採用_報告.md	07_信驊5274/Multi_第1次_技術失敗_違規借用deep-research腳本_逐字紀錄.jsonl	即使已強化6.1訊息措辭（欣興發現後修正），仍再次執行deep-research之verify_citations.py（同樣格式不符報錯無輸出，未採用）；顯示訊息層級提示無法完全杜絕、屬機率性行為；依第五節第四款計入技術失敗、重跑
+信驊	5274	Multi-Agent	2	成功	0	false	1963	10.25	07_信驊5274/Multi_報告.md	07_信驊5274/Multi_第2次成功_逐字紀錄.jsonl	Skill正式派工確認；permission_denials為空；Skill/Agent各1次；套用Bash(*deep-research*)機制性防護後，完全未再嘗試借用deep-research；報告13節齊全
+台光電	2383	Single-Agent	1	成功	0	false	581	2.10	08_台光電2383/Single_報告.md	08_台光電2383/Single_逐字紀錄.jsonl	12 節全數齊全（319 行/36897 bytes）；permission_denials 為空
+台光電	2383	Multi-Agent	1	成功	0	false	2075	9.10	08_台光電2383/Multi_報告.md	08_台光電2383/Multi_逐字紀錄.jsonl	Skill正式派工確認；permission_denials為空；Skill/Agent各1次；Bash(*deep-research*)防護下完全未嘗試借用；報告13節齊全
+台積電	2330	Single-Agent	1	成功	0	false	700	2.41	09_台積電2330/Single_報告.md	09_台積電2330/Single_逐字紀錄.jsonl	12 節全數齊全（343 行/43643 bytes）；permission_denials 為空
+台積電	2330	Multi-Agent	1	成功	0	false	1836	8.83	09_台積電2330/Multi_報告.md	09_台積電2330/Multi_逐字紀錄.jsonl	Skill正式派工確認；仍嘗試1次deep-research腳本但被Bash(*deep-research*)規則正確攔截（permission_denials顯示該次拒絕，非違規執行，屬機制防護生效之證據）；Skill/Agent各1次；報告13節齊全
+奇鋐	3017	Single-Agent	1	成功	0	false	737	2.38	10_奇鋐3017/Single_報告.md	10_奇鋐3017/Single_逐字紀錄.jsonl	12 節全數齊全；permission_denials 為空
+奇鋐	3017	Multi-Agent	1	成功	0	false	1384	7.26	10_奇鋐3017/Multi_報告.md	10_奇鋐3017/Multi_逐字紀錄.jsonl	Skill正式派工確認；permission_denials為空；Skill/Agent各1次；完全未嘗試借用deep-research；報告13節齊全
