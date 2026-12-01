@@ -1,0 +1,24 @@
+# 報告匿名編號種子：1491587205（numpy.random.default_rng(seed).permutation(20)，公司編號1-10 x 組別(Multi優先,Single次之)之20項排列）
+# 評分批次種子：4168535116（numpy.random.default_rng(seed).permutation(10)，取前8為第一批）
+# 產生時點：2026-09-18 13:29:22 CST（見分析計畫.md 8.5、_凍結紀錄.md 第十一次凍結）
+報告編號	公司	股票代號	組別	評分批次
+報告01	信驊	5274	Single	1
+報告02	勤誠	8210	Single	1
+報告03	緯穎	6669	Multi	2
+報告04	川湖	2059	Multi	1
+報告05	勤誠	8210	Multi	1
+報告06	緯穎	6669	Single	2
+報告07	台達電	2308	Single	1
+報告08	鴻海	2317	Single	2
+報告09	川湖	2059	Single	1
+報告10	台積電	2330	Single	1
+報告11	欣興	3037	Single	1
+報告12	信驊	5274	Multi	1
+報告13	台光電	2383	Multi	1
+報告14	台達電	2308	Multi	1
+報告15	台光電	2383	Single	1
+報告16	台積電	2330	Multi	1
+報告17	欣興	3037	Multi	1
+報告18	奇鋐	3017	Multi	1
+報告19	鴻海	2317	Multi	2
+報告20	奇鋐	3017	Single	1
